@@ -1,0 +1,530 @@
+[
+ {
+  "id": "S03",
+  "presented_cfs": [
+   {
+    "where": "Tables 6-10 (Sec 4.7.1-4.7.5), 20 rows of original vs modified patient, Cold/Flu/Healthy/Pneumonia/Bronchitis class switches",
+    "changed": [
+     {
+      "feature": "Symptom 3 / Symptom 1 / Symptom 2 (coded symptom scores)",
+      "role": "indicator",
+      "before_after_if_given": "e.g. Healthy->Bronchitis Symptom2 6->1; Pneumonia->Healthy Symptom1 1->7"
+     },
+     {
+      "feature": "Body temperature",
+      "role": "indicator",
+      "before_after_if_given": "e.g. Flu->Cold 39.23->36.20; Healthy->Flu 36.18->38.40 (as printed)"
+     },
+     {
+      "feature": "Oxygen saturation",
+      "role": "indicator",
+      "before_after_if_given": "e.g. Cold->Bronchitis 96->92; Cold->Healthy 96->90"
+     },
+     {
+      "feature": "Heart rate",
+      "role": "indicator",
+      "before_after_if_given": "e.g. Pneumonia->Flu 106->61; Healthy->Bronchitis 102->107"
+     },
+     {
+      "feature": "Diastolic BP",
+      "role": "treatable",
+      "before_after_if_given": "Bronchitis->Healthy 96->101; Flu->Healthy 83->95"
+     },
+     {
+      "feature": "Age",
+      "role": "immutable",
+      "before_after_if_given": "Pneumonia->Healthy 59->94 (Table 9, text 4.7.4)"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 6/7/8/10 rows change only temperature, O2 sat, heart rate, symptom scores (e.g. Pneumonia->Flu: heart rate 106->61 alone, Table 8); no lever or treatment changed.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Table 9 and Sec 4.7.4: Pneumonia->Healthy 'increasing the Age (59 to 94)' with Symptom_1 change; Age allowed to rise by [actual age,120] constraint.",
+  "ot_summary_only": "no",
+  "role_flags": "Outcome is a differential diagnosis (class conversion), not risk; tables garbled by PDF extraction, values read from text and table rows; diastolic BP rows only treatable-type change.",
+  "note": "Cross-disease class switching framed as clinical decision support/actionable insight; vitals and symptoms are measurements of illness status."
+ },
+ {
+  "id": "S05",
+  "presented_cfs": [
+   {
+    "where": "Sec 4.4.4 text + Fig 17: three CFs low->high risk (Class 0->1)",
+    "changed": [
+     {
+      "feature": "Age",
+      "role": "immutable",
+      "before_after_if_given": "CF1: 0.2->0.6 SD"
+     },
+     {
+      "feature": "Resting systolic BP",
+      "role": "treatable",
+      "before_after_if_given": "CF2: 0.357->0.994 SD; CF3: ->0.827 SD"
+     },
+     {
+      "feature": "Max heart rate",
+      "role": "indicator",
+      "before_after_if_given": "CF3: -0.662->3.07 SD"
+     }
+    ]
+   },
+   {
+    "where": "Sec 4.4.4 text + Fig 18: three CFs high->low risk (Class 1->0)",
+    "changed": [
+     {
+      "feature": "Sex",
+      "role": "immutable",
+      "before_after_if_given": "all three: 1->0"
+     },
+     {
+      "feature": "Resting systolic BP",
+      "role": "treatable",
+      "before_after_if_given": "CF1 0.91->0.36; CF2 small drop; CF3 0.32->0.32"
+     },
+     {
+      "feature": "Fasting blood sugar",
+      "role": "treatable",
+      "before_after_if_given": "CF2: 0.56->-1.80 SD"
+     },
+     {
+      "feature": "Max heart rate",
+      "role": "indicator",
+      "before_after_if_given": "CF3: -0.23->-3.95 SD"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Fig 18 CF3 (text 4.4.4): sex 1->0, BP 0.32->0.32 (unchanged), 'huge drop in max heart rate from -0.23 to -3.95'; max HR is an exercise-test indicator, no route co-changed. Fig 17 CF3 also raises max HR.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Fig 17 CF1 age 0.2->0.6 SD; Fig 18 CF1-3 change sex 1->0. Authors note sex/aging not actionable.",
+  "ot_summary_only": "no",
+  "role_flags": "Fasting blood sugar in a heart disease model coded treatable (not outcome-defining); max HR coded indicator per protocol (exercise test); standardized values.",
+  "note": "Authors say CFs useful for auditing and 'specific goals to discuss'; warn aging/sex non-actionable. No restriction applied."
+ },
+ {
+  "id": "S07",
+  "presented_cfs": [
+   {
+    "where": "Fig 4 (per-feature mean behavioral change in MCID units, aggregated over RED sources) and Fig 1 (schematic TIR 45%->57->63->70 path); no individual patient path with values in text",
+    "changed": [
+     {
+      "feature": "Daily carbohydrate intake",
+      "role": "lever",
+      "before_after_if_given": "aggregate only"
+     },
+     {
+      "feature": "Carbohydrates per meal",
+      "role": "lever",
+      "before_after_if_given": "aggregate only"
+     },
+     {
+      "feature": "Inter-meal interval",
+      "role": "lever",
+      "before_after_if_given": "aggregate only"
+     },
+     {
+      "feature": "Daily insulin dose",
+      "role": "treatable",
+      "before_after_if_given": "aggregate only"
+     },
+     {
+      "feature": "Bolus dose per meal",
+      "role": "treatable",
+      "before_after_if_given": "aggregate only"
+     },
+     {
+      "feature": "Bolus timing offset",
+      "role": "lever",
+      "before_after_if_given": "aggregate only"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Table I: all six path features are diet/insulin behaviour (carbohydrate, meal interval, insulin dose, bolus dose/timing); no indicator feature is changed (outcome TIR is the target, not a changed input).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Table I lists only behavioural features; no age/sex etc. in the path vector.",
+  "ot_summary_only": "no",
+  "role_flags": "Features: levers and treatable only. Outcome TIR (time in range) is predicted, not a feature. Paths are peer-grounded, not model-flip CFs.",
+  "note": "Path-planning method on T1D behavioral records; reduction percentages (41% carbohydrate, 38% insulin, 42% bolus timing) are aggregates."
+ },
+ {
+  "id": "S10",
+  "presented_cfs": [
+   {
+    "where": "Table 10 (Patient A original vs DiCE counterfactual) + Table 11 (risk 0.83->0.46)",
+    "changed": [
+     {
+      "feature": "Total serum bilirubin (TSB)",
+      "role": "indicator",
+      "before_after_if_given": "18.5 -> 14.2 mg/dL (treatable if phototherapy deemed named; paper does not tie a treatment to this CF)"
+     },
+     {
+      "feature": "Gestational age",
+      "role": "immutable",
+      "before_after_if_given": "34 -> 36 weeks"
+     },
+     {
+      "feature": "Postnatal age",
+      "role": "immutable",
+      "before_after_if_given": "36 -> 60 h"
+     },
+     {
+      "feature": "Birth weight",
+      "role": "immutable",
+      "before_after_if_given": "2.1 -> 2.6 kg"
+     },
+     {
+      "feature": "Feeding type",
+      "role": "lever",
+      "before_after_if_given": "Mixed -> Exclusive breastfeeding"
+     },
+     {
+      "feature": "Maternal health status",
+      "role": "immutable",
+      "before_after_if_given": "Mild complications -> Normal"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 10: TSB 18.5->14.2 mg/dL changed together with gestational age, postnatal age, birth weight, maternal health; only lever is feeding type, not a recognised route to lower TSB. Text: reductions in TSB or increased postnatal age flip risk.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Table 10 Patient A: gestational age 34->36 wk, postnatal age 36->60 h, birth weight 2.1->2.6 kg; text: 'increases in postnatal age could shift a neonate'.",
+  "ot_summary_only": "no",
+  "role_flags": "TSB role ambiguous: indicator (no treatment named for the CF) vs treatable (phototherapy named in intro, 'targeted therapeutic improvements' in text); coded indicator per amendment. If treatable, ot_indicator still arguably yes via other CF content only if indicator; borderline.",
+  "note": "Single CF, simulated/enhanced Kaggle data; framed as risk reduction guiding nursing interventions."
+ },
+ {
+  "id": "S11",
+  "presented_cfs": [
+   {
+    "where": "Table 4 (three DiCE counterfactual rows; original instance not printed; Glucose, Age, Age_BMI, Outcome 0)",
+    "changed": [
+     {
+      "feature": "Age",
+      "role": "immutable",
+      "before_after_if_given": "CF values 2.788, 2.377, 2.055 (standardised); original not shown"
+     },
+     {
+      "feature": "Age_BMI (age x BMI interaction)",
+      "role": "immutable",
+      "before_after_if_given": "CF values 1.157, 0.795, -0.718; derived from age and BMI"
+     },
+     {
+      "feature": "Glucose",
+      "role": "indicator",
+      "before_after_if_given": "0.698 in all three (apparently unchanged)"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Table 4: Glucose is constant (0.698) across the three CFs; only Age and Age_BMI vary. No indicator changed.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Table 4: Age differs across the three counterfactuals (2.788, 2.377, 2.055) and Age_BMI varies; original instance not printed, so change is inferred from variation.",
+  "ot_summary_only": "no",
+  "role_flags": "Original query row missing, so exact deltas not verifiable; Age_BMI is a composite (age with BMI), coded immutable-leaning.",
+  "note": "Text calls them 'interpretable recommendations regarding potential changes associated with lower diabetes risk'."
+ },
+ {
+  "id": "S13",
+  "presented_cfs": [],
+  "ot_indicator": "unclear",
+  "ot_indicator_evidence": "No individual CF printed. Only Table 4 necessity/sufficiency and DICE rankings (BNP*, urea*, Cr*, AST* are post-op lab results).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "No individual CF shown; features ranked include EuroSCORE, NYHA only in summary table.",
+  "ot_summary_only": "yes",
+  "role_flags": "Summary table lists post-operative labs (BNP, urea, creatinine, AST) as indicators and operative times (aortic cross-clamp, CPB duration) as intervention-like; only aggregates.",
+  "note": "Text says DICE importance of temporal parameters suggests they are 'clinically controllable'; CE applied to a selected set of true-positive samples but no sample is printed. Supplementary not available."
+ },
+ {
+  "id": "S17",
+  "presented_cfs": [
+   {
+    "where": "Table 4: original instance with five DiCE CFs and five MoCE CFs (CKD)",
+    "changed": [
+     {
+      "feature": "Serum creatinine",
+      "role": "indicator",
+      "before_after_if_given": "DiCE1 3.604->1.216; DiCE2 ->1.354; DiCE3 ->0.828; DiCE4 ->1.401; DiCE5 ->2.165; all MoCE ~0.78-1.13"
+     },
+     {
+      "feature": "BUN levels",
+      "role": "indicator",
+      "before_after_if_given": "DiCE3 20.790->21.009; MoCE 12.1-15.95"
+     },
+     {
+      "feature": "GFR",
+      "role": "indicator",
+      "before_after_if_given": "DiCE5 61.22->36.325; MoCE 61.9-100.6"
+     },
+     {
+      "feature": "Systolic BP",
+      "role": "treatable",
+      "before_after_if_given": "MoCE 118.7-131.7 from 132"
+     },
+     {
+      "feature": "Fasting blood sugar",
+      "role": "treatable",
+      "before_after_if_given": "MoCE 109.9-136.1 from 122.5"
+     },
+     {
+      "feature": "Protein in urine",
+      "role": "indicator",
+      "before_after_if_given": "MoCE 1.99-3.43 from 3.11"
+     },
+     {
+      "feature": "Muscle cramps",
+      "role": "indicator",
+      "before_after_if_given": "MoCE 2.63-3.99 from 3.97"
+     },
+     {
+      "feature": "Itching",
+      "role": "indicator",
+      "before_after_if_given": "MoCE 1.86-2.65 from 2.33"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 4: DiCE1, DiCE2, DiCE4 change only serum creatinine (3.604 -> 1.2-1.4); DiCE5 creatinine and GFR 61.2->36.3; no lever/treatable co-changed. MoCE CFs change creatinine, BUN, GFR.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Table 4: model uses only eight clinical features after Boruta (SystolicBP, FBS, creatinine, BUN, GFR, urine protein, cramps, itching); none immutable.",
+  "ot_summary_only": "no",
+  "role_flags": "Creatinine/GFR/BUN coded indicator per protocol (define CKD); FBS and SBP coded treatable; DiCE5 lowers GFR (worsening) yet flips to low risk, odd.",
+  "note": "Single worked instance with 10 CFs; text frames as actionable/clinically plausible."
+ },
+ {
+  "id": "S20",
+  "presented_cfs": [
+   {
+    "where": "Fig 20: four DiCE CFs for a Cirrhosis patient targeting Donor/Control (CF1/CF2 move only ALT, CHOL, CREA, PROT unplotted; CF3 AST ~-1.5 SD; CF4 lowers GGT)",
+    "changed": [
+     {
+      "feature": "ALT, CHOL, CREA, PROT (CF1, CF2)",
+      "role": "indicator",
+      "before_after_if_given": "values not printed"
+     },
+     {
+      "feature": "AST (CF3)",
+      "role": "indicator",
+      "before_after_if_given": "to about -1.5 SD"
+     },
+     {
+      "feature": "GGT (CF4)",
+      "role": "indicator",
+      "before_after_if_given": "lowered, value not given"
+     }
+    ]
+   },
+   {
+    "where": "Table 5 / Sec 3.8: Patient A Cirrhosis->Donor/Control",
+    "changed": [
+     {
+      "feature": "ALB",
+      "role": "indicator",
+      "before_after_if_given": "-1.198 -> +1.263 SD"
+     },
+     {
+      "feature": "BIL",
+      "role": "indicator",
+      "before_after_if_given": "-0.045 -> +2.131 SD"
+     }
+    ]
+   },
+   {
+    "where": "Table 5: Patient B Cirrhosis->Hepatitis",
+    "changed": [
+     {
+      "feature": "ALB",
+      "role": "indicator",
+      "before_after_if_given": "-1.198 -> +2.418"
+     },
+     {
+      "feature": "AST",
+      "role": "indicator",
+      "before_after_if_given": "-0.464 -> +2.242"
+     },
+     {
+      "feature": "GGT",
+      "role": "indicator",
+      "before_after_if_given": "+2.240 SD change"
+     }
+    ]
+   },
+   {
+    "where": "Table 5: Patient C Fibrosis->Donor/Control",
+    "changed": [
+     {
+      "feature": "ALP",
+      "role": "indicator",
+      "before_after_if_given": "+2.960 SD change"
+     },
+     {
+      "feature": "BIL",
+      "role": "indicator",
+      "before_after_if_given": "+0.048 -> -0.651"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 5 Patient A: ALB -1.198->+1.263 and BIL -0.045->+2.131 SD; Fig 20 CF1-4 move only liver labs (AST, GGT, ALT, CHOL, CREA, PROT); no treatment or lever in any CF.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Sec 2.6: Age and Sex declared immutable via features_to_vary; Sec 4.4 'none of the counterfactuals proposes a demographic change'.",
+  "ot_summary_only": "no",
+  "role_flags": "Authors explicitly call outputs 'not treatment recommendations' (intended use likely model_inspection/unclear). CHOL/CREA could be treatable in other settings but no route named. All features are lab measures defining stage.",
+  "note": "Sec 4.4 compares changes to biochemical response after DAA therapy, but CFs themselves change markers directly. Restricts features: yes."
+ },
+ {
+  "id": "S22",
+  "presented_cfs": [
+   {
+    "where": "Sec 4.5 and Fig 4 (Patient 3516, VL mortality); figure content not readable in text, only '51.85% of suggestions on indirect-action mutable variables'",
+    "changed": [
+     {
+      "feature": "indirect-action variables (laboratory biomarkers, e.g. AST, ALT, leukocytes, platelets)",
+      "role": "indicator",
+      "before_after_if_given": "not given"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "unclear",
+  "ot_indicator_evidence": "Sec 4.3-4.5: 61.65% 'violation of indirect-action variables' and 51.85% for Patient 3516 are aggregate shares; no individual CF with feature values is printed in text.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Sec 4.1/4.5: immutable set (age, AIDS, CKD, weight, height) locked; 'immutable variables remained static'.",
+  "ot_summary_only": "yes",
+  "role_flags": "Features are split into direct-action (clinical conduct) vs indirect-action (labs) by the authors; Fig 4 values not readable in extracted text.",
+  "note": "Class reversal failed for the case patient. Restricts features and reports violation metrics (61.65%). Possibly Fig 4 holds readable values; extraction text does not."
+ },
+ {
+  "id": "S25",
+  "presented_cfs": [
+   {
+    "where": "Table 4, clinical model: Original patient and CF1, CF2",
+    "changed": [
+     {
+      "feature": "Chest pain type",
+      "role": "indicator",
+      "before_after_if_given": "CF1: 4 -> 1"
+     },
+     {
+      "feature": "Exercise-induced angina",
+      "role": "indicator",
+      "before_after_if_given": "CF1: Yes -> No"
+     },
+     {
+      "feature": "ST slope",
+      "role": "indicator",
+      "before_after_if_given": "CF2: 3 -> 1"
+     },
+     {
+      "feature": "ST depression (oldpeak)",
+      "role": "indicator",
+      "before_after_if_given": "CF2: 1.5 -> 0.0"
+     }
+    ]
+   },
+   {
+    "where": "Table 4, non-clinical model: Original patient and CF1, CF2",
+    "changed": [
+     {
+      "feature": "Chest pain type",
+      "role": "indicator",
+      "before_after_if_given": "CF1: 4 -> 2"
+     },
+     {
+      "feature": "Exercise-induced angina",
+      "role": "indicator",
+      "before_after_if_given": "CF1 and CF2: Yes -> No"
+     },
+     {
+      "feature": "Max heart rate",
+      "role": "indicator",
+      "before_after_if_given": "CF2: 105 -> 183"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 4: every CF changes only symptoms/test results (chest pain 4->1, angina Yes->No, ST slope 3->1, oldpeak 1.5->0, max HR 105->183); no lever or treatable changed; text calls them 'actionable lifestyle targets'.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Table 4 lists only chest pain, angina, ST slope, ST depression, max HR as key features; no age/sex change shown.",
+  "ot_summary_only": "no",
+  "role_flags": "Max HR 105->183 described by authors as 'increasing cardiovascular fitness'; coded indicator per protocol (exercise-test measure). Chest pain/angina are symptoms (indicator).",
+  "note": "Abstract: counterfactuals 'revealed actionable preventive measures: reducing exercise-induced angina and chest pain severity, increasing exercise heart rate'."
+ },
+ {
+  "id": "S26",
+  "presented_cfs": [
+   {
+    "where": "Sec IV.F and Fig 4: single MCA student, DiCE actionable change (text lists a-e)",
+    "changed": [
+     {
+      "feature": "Academic pressure",
+      "role": "indicator",
+      "before_after_if_given": "5 -> 1"
+     },
+     {
+      "feature": "CGPA",
+      "role": "indicator",
+      "before_after_if_given": "about 7.1 -> about 9.2"
+     },
+     {
+      "feature": "Study satisfaction",
+      "role": "indicator",
+      "before_after_if_given": "1 -> 2"
+     },
+     {
+      "feature": "Work/study hours",
+      "role": "lever",
+      "before_after_if_given": "decrease to 8-hour days (as printed)"
+     },
+     {
+      "feature": "Financial stress",
+      "role": "indicator",
+      "before_after_if_given": "5 -> 4"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Sec IV.F items a-e: academic pressure 5->1, CGPA 7.1->9.2, study satisfaction 1->2, financial stress 5->4; only work/study hours (a lever) co-changes and does not plausibly yield higher CGPA (judgement).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Age, City, Degree 'programmatically locked' (Sec IV.F, Fig 4 text).",
+  "ot_summary_only": "no",
+  "role_flags": "Non-clinical: academic pressure, CGPA, study satisfaction, financial stress are indicator-like per amendment; work/study hours is lever whose route to CGPA/pressure is a coder judgement (fewer hours with higher CGPA is contradictory).",
+  "note": "Framed as individual recourse for high-risk students; limitations admit counterfactuals not verified. Reports 92% recourse feasibility."
+ },
+ {
+  "id": "S27",
+  "presented_cfs": [
+   {
+    "where": "Fig 5d radar plot: two DiCE scenarios converting high-risk to low-risk; text 'modifying either drainage method or cranioplasty material alone'",
+    "changed": [
+     {
+      "feature": "Subcutaneous negative-pressure (N-P) drainage",
+      "role": "intervention",
+      "before_after_if_given": "CF1: values not given in text"
+     },
+     {
+      "feature": "Cranioplasty material (titanium mesh)",
+      "role": "intervention",
+      "before_after_if_given": "CF2: values not given in text"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Results Counterfactual analysis: 'modifying either the drainage method or the cranioplasty material alone' flipped prediction; DiCE restricted to clinically actionable surgical variables (Methods).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Methods: DiCE used to 'simulate hypothetical adjustments in clinically actionable variables'; Fig 5d shows only the two modifiable surgical variables.",
+  "ot_summary_only": "no",
+  "role_flags": "Both features are clinician-set surgical choices (intervention); Fig 5d image not extractable beyond caption/text.",
+  "note": "Restricts to modifiable variables; ATEs by double ML reported separately (causal, not coded)."
+ }
+]

@@ -1,0 +1,94 @@
+{
+ "random": {
+  "n_cf": 1000,
+  "n_patients": 200,
+  "validity": 0.808,
+  "n_changes": 1520,
+  "changes_by_role": {
+   "lever": 765,
+   "indicator": 339,
+   "treatable": 246,
+   "immutable": 170
+  },
+  "indicator_share": 0.223,
+  "unsupported": 210,
+  "fully_unactionable": 111,
+  "fully_unactionable_share": 0.111,
+  "valid_n": 808,
+  "valid_unsupported": 145,
+  "valid_fully_unactionable": 57,
+  "carla_flagged": 0,
+  "carla_flagged_of_fully_unact": 0,
+  "top_features": {
+   "BMI": 705,
+   "GenHlth": 218,
+   "HighBP": 139,
+   "Income": 128,
+   "HighChol": 107,
+   "PhysHlth": 78,
+   "MentHlth": 43,
+   "Education": 42
+  },
+  "null_uniform17_indicator_share": [
+   0.2353,
+   0.2151,
+   0.2559
+  ],
+  "null_uniform16_noDiffWalk_indicator_share": [
+   0.1871,
+   0.1684,
+   0.2053
+  ],
+  "null_reliance_indicator_share": [
+   0.3244,
+   0.3026,
+   0.3447
+  ]
+ },
+ "genetic": {
+  "n_cf": 963,
+  "n_patients": 200,
+  "validity": 0.9938,
+  "n_changes": 2802,
+  "changes_by_role": {
+   "lever": 1134,
+   "indicator": 707,
+   "treatable": 503,
+   "immutable": 458
+  },
+  "indicator_share": 0.2523,
+  "unsupported": 144,
+  "fully_unactionable": 1,
+  "fully_unactionable_share": 0.001,
+  "valid_n": 957,
+  "valid_unsupported": 144,
+  "valid_fully_unactionable": 1,
+  "carla_flagged": 0,
+  "carla_flagged_of_fully_unact": 0,
+  "top_features": {
+   "BMI": 929,
+   "GenHlth": 481,
+   "Income": 317,
+   "HighBP": 256,
+   "HighChol": 247,
+   "Education": 139,
+   "MentHlth": 133,
+   "PhysHlth": 93
+  },
+  "null_uniform17_indicator_share": [
+   0.2353,
+   0.2216,
+   0.2495
+  ],
+  "null_uniform16_noDiffWalk_indicator_share": [
+   0.1875,
+   0.1742,
+   0.2002
+  ],
+  "null_reliance_indicator_share": [
+   0.3178,
+   0.3048,
+   0.3312
+  ]
+ }
+}

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "S50",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a MODS early-warning model (SuperLearner) on tabular ICU records (MIMIC-III/IV).",
+  "intended_use": "advice",
+  "intended_use_quote": "For patient B who required immediate intervention, we used the DiCE algorithm to automatically recommend counterfactuals for the doctors to select",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "currentMinGcs (minimum Glasgow Coma Scale, current hour)",
+    "role": "indicator",
+    "direction_if_stated": "increase 8 -> 15"
+   },
+   {
+    "feature": "gcs24HoursMods (MODS score for GCS, past 24 h)",
+    "role": "indicator",
+    "direction_if_stated": "decrease 3 -> 2"
+   },
+   {
+    "feature": "respiratory24HoursMods (MODS respiratory score, past 24 h)",
+    "role": "indicator",
+    "direction_if_stated": "decrease 2 -> 1"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 5: only organ-dysfunction scores change (GCS 8->15, GCS MODS score 3->2, respiratory MODS score 2->1), which are components of the MODS outcome definition; no ventilator, drug or other intervention feature is changed. The text attributes them to 'verbal arousal, physical stimulation, and medication' and 'ventilator use', but these are not changed features. Predicted MODS 0.97 -> 0.11.",
+  "restricts_features": "no",
+  "restricts_quote": "",
+  "reports_actionability_metric": "no",
+  "note": "Discussion proposes post-hoc rule screening of generated counterfactuals ('multiple rules can be set, such as currentMinGcs < = 6 ... to conduct a second round of screening'), which is a plausibility filter, not a stated restriction of features allowed to vary; coded no. Ventilator-use features exist in the model inputs but are not among the changed features."
+ },
+ {
+  "id": "S43",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactual explanations for a MySurgeryRisk model predicting postoperative complications (prolonged mechanical ventilation) from EHR tabular data.",
+  "intended_use": "advice",
+  "intended_use_quote": "For patients identified as high risk, counterfactual explanations may suggest specific changes in health behaviors, treatment",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "hemoglobin (preoperative)",
+    "role": "treatable",
+    "direction_if_stated": "abnormal -> normal"
+   },
+   {
+    "feature": "serum calcium (preoperative)",
+    "role": "treatable",
+    "direction_if_stated": "abnormal -> normal"
+   },
+   {
+    "feature": "serum potassium (preoperative)",
+    "role": "treatable",
+    "direction_if_stated": "abnormal -> normal"
+   },
+   {
+    "feature": "white blood cell count (preoperative)",
+    "role": "indicator",
+    "direction_if_stated": "abnormal -> normal"
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "High-risk patient (Figure 3): abnormal hemoglobin, calcium, potassium and WBC 'required to return to normal values to reduce the risk from 74% to 49%'. Hemoglobin/calcium/potassium are correctable by clinicians (treatable); WBC normalisation is a marker of an underlying state with no intervention feature changed. None of the labs defines prolonged ventilation, so targeting hinges on WBC's role.",
+  "restricts_features": "yes",
+  "restricts_quote": "We restricted the variation on preoperative laboratory features only and limited their variation within a specified range",
+  "reports_actionability_metric": "no",
+  "note": "Results frame counterfactuals as answering 'why not'; Discussion frames them as suggested changes in behaviours/treatment plans (e.g. 'controlling the weight loss'), so advice. Specific counterfactual values are in Figure 3/eFigure 4 (image); only the text summary is available. The low-risk patient example (eFigure 4) changes normal labs to abnormal (no specific features named)."
+ },
+ {
+  "id": "S39",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a Rotation Forest breast-cancer classifier on the tabular Breast Cancer Coimbra clinical dataset.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "We analyze misclassified and correctly classified data using Diverse Counterfactual Explanations (DiCE) to provide interpretability and insights into the model’s decisions.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": "",
+  "restricts_features": "no",
+  "restricts_quote": "",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals are applied to misclassified instances to flip them to the true class (Tables 8-10 print changes in BMI, Glucose, HOMA, Adiponectin, Resistin); conclusions are about feature influence. Methods mention DiCE is 'appropriate for action-oriented decisions' but no claim that the changes are actions. Age never changes in printed tables but no restriction is stated. Changed features not role-coded because intended_use is model_inspection."
+ },
+ {
+  "id": "S34",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a Random Forest gallstone classifier on the tabular Gallstone-UCI clinical dataset.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "DiCE has further illustrated the model’s behavior by highlighting corrective counterfactuals for misclassified instances.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": "",
+  "restricts_features": "yes",
+  "restricts_quote": "To further understand their contribution to individual predictions, we have conducted a DiCE analysis focused specifically on these features.",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals vary only CRP, Vitamin D and AAST (Tables 11-13) to correct false positive/negative predictions. Text uses 'actionable insights' and 'actionable feature-level interventions to correct misclassifications', but the purpose is error correction/model behaviour, not patient changes; coded model_inspection. Restriction is to the top-3 SHAP features (analysis focus), not an immutability list."
+ },
+ {
+  "id": "S29",
+  "eligible": "no",
+  "eligible_reason": "Causal inference with a causal network/structural causal model (ACE, probability of necessity and sufficiency of hormonal therapy for CVD outcomes); counterfactual queries are causal-effect estimation, not counterfactual explanations of a prediction model.",
+  "intended_use": null,
+  "intended_use_quote": "",
+  "features_printed": null,
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": "",
+  "restricts_features": null,
+  "restricts_quote": "",
+  "reports_actionability_metric": null,
+  "note": "Counterfactual rung of Pearl's ladder (PN/PS of [hormons_neo] for ischemic heart disease, hypertension, dyslipidemia); excluded under 'causal-effect estimation only'."
+ },
+ {
+  "id": "S22",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a Gradient Boosting mortality-risk model on a real clinical tabular dataset of visceral leishmaniasis patients (Costa et al. 2016).",
+  "intended_use": "advice",
+  "intended_use_quote": "foram gerados e armazenados K = 3 contrafactuais distintos, oferecendo ao corpo me´dico diferentes caminhos terapeˆuticos alternativos para a reduc¸a˜o do risco cr´ıtico.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "bedside clinical signs/symptoms labelled 'direct actions' (vomitos, edema, dispneia, oliguria, mucosas, digestivo etc.; aggregate 37-38% of changes)",
+    "role": "indicator",
+    "direction_if_stated": "not stated per feature"
+   },
+   {
+    "feature": "laboratory biomarkers labelled 'indirect actions' (ast, alt, leuco, plaque, ureia, urina, icitericia; aggregate 30-31% of changes)",
+    "role": "indicator",
+    "direction_if_stated": "not stated per feature"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Counterfactuals reverse high mortality risk mainly by changing laboratory biomarkers ('o otimizador ... foi forc¸ado a corromper as varia´veis laboratoriais'); indirect-action (lab) variables were altered in 61.65% of counterfactuals, and symptom presence is changed directly, with no treatment feature producing these changes.",
+  "restricts_features": "yes",
+  "restricts_quote": "O conjunto de caracter´ısticas estritamente imuta´veis (I = {Idadedias, relato aids, irc, peso, estatura}) foi mapeado como no´s de causa raiz fixos.",
+  "reports_actionability_metric": "yes",
+  "note": "Paper in Portuguese; quotes copied with the file's broken diacritics. Changed features reported only by category/aggregate share and examples; the per-patient case (Patient 3516, Figure 4) is an image not readable in the text file, so features_printed is borderline (yes at category level). Authors call symptoms 'direct actions' mitigable at bedside; protocol codes symptom presence as indicator. 'cenoclise' (hypodermoclysis) in the direct-action list may be an intervention, but no counterfactual is shown changing it. Metrics: conformity/violation rate of indirect-action variables 61.65%, validity 83.33%, sparsity 12.03 variables."
+ },
+ {
+  "id": "S15",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a CatBoost model predicting SSRI vs SNRI RCT arm assignment from tabular HAM-D item scores.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Counterfactual reasoning highlights which MDD symptoms the model uses to distinguish SSRI vs. SNRI trial assignments",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": "",
+  "restricts_features": "yes",
+  "restricts_quote": "with the V1-HAM-D10 (psychic anxiety) score manually set to remain unchanged",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals change symptom severities to flip the predicted medication class (e.g. HAM-D12 +1, HAM-D4 +2); the authors say concepts are used 'to structure model interpretation rather than to claim identification of true causal effects' and derive feature importance from change frequency. Some wording ('more nuanced and feasible treatment options', 'intervention-oriented interpretation') leans to decision support, but the changes themselves are not presented as actions to take. Expert consensus review of realism is qualitative, not a metric."
+ },
+ {
+  "id": "S11",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for an Extra Trees diabetes-risk classifier on tabular PIMA / Early Stage Diabetes datasets.",
+  "intended_use": "advice",
+  "intended_use_quote": "These counterfactual instances provide clinicians with interpretable recommendations regarding potential changes associated with lower diabetes risk.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Age (standardised)",
+    "role": "immutable",
+    "direction_if_stated": "decrease across columns (2.788, 2.377, 2.055)"
+   },
+   {
+    "feature": "Age_BMI (engineered age x BMI interaction, standardised)",
+    "role": "lever",
+    "direction_if_stated": "decrease across columns (1.157, 0.795, -0.718)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 4: Age falls from 2.788 to 2.377 and 2.055 (standardised) with Glucose unchanged (0.698); age cannot be produced by any lever. Age_BMI also changes, partly via age.",
+  "restricts_features": "no",
+  "restricts_quote": "",
+  "reports_actionability_metric": "no",
+  "note": "Table 4 has no column headers; all three columns show Outcome 0, so it is unclear which column (if any) is the original instance. Age_BMI coded lever because the modifiable part is BMI, but it mixes an immutable factor (ambiguous). Text: 'DiCE will suggest the minimum number of changes to make him/her non-diabetic'."
+ },
+ {
+  "id": "S05",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactual explanations (DiCE-style diverse counterfactual sets) for a stacked-ensemble heart-disease classifier on tabular clinical data.",
+  "intended_use": "unclear",
+  "intended_use_quote": "This is useful both for auditability and for conversations around patient‐centred care.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "sex",
+    "role": "immutable",
+    "direction_if_stated": "1 -> 0 (all three CFs, Figure 18)"
+   },
+   {
+    "feature": "resting systolic blood pressure",
+    "role": "treatable",
+    "direction_if_stated": "decrease (Figure 18); increase (Figure 17)"
+   },
+   {
+    "feature": "fasting blood sugar",
+    "role": "treatable",
+    "direction_if_stated": "decrease 0.56 -> -1.80 SD (Figure 18 CF#2)"
+   },
+   {
+    "feature": "maximum heart rate",
+    "role": "indicator",
+    "direction_if_stated": "decrease -0.23 -> -3.95 SD (Figure 18 CF#3); increase -0.662 -> 3.07 SD (Figure 17)"
+   },
+   {
+    "feature": "age",
+    "role": "immutable",
+    "direction_if_stated": "increase 0.2 -> 0.6 SD (Figure 17)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Figure 18 CF#3 (high -> low risk): sex 1 -> 0 and max heart rate -0.23 -> -3.95 SD with BP essentially unchanged (0.32 -> 0.32); every Figure 18 counterfactual changes sex.",
+  "restricts_features": "no",
+  "restricts_quote": "",
+  "reports_actionability_metric": "no",
+  "note": "Text supports both readings: counterfactuals 'turn vague predictions into specific actions that a person could take' and give 'doctors and patients specific goals', but Figures 17-18 are said to be 'helpful for checking and figuring out how models work' and to be used 'for auditing purposes'. Fasting blood sugar in a heart-disease model coded treatable (glycaemic state managed clinically), ambiguous. A hypothetical illustrative CF (oldpeak 1.8 -> 0.4, LDL -30 mg/dL) is narrative, not generated output, and not listed."
+ }
+]

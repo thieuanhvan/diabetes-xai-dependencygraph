@@ -1,0 +1,323 @@
+[
+ {
+  "id": "S49",
+  "eligible": "yes",
+  "eligible_reason": "Generates counterfactuals (CF-VAE, DiCE, REVISE baselines) for a vasopressor/ventilator prediction model on MIMIC-III ICU vital-sign records (hourly EHR time series, not raw waveforms). Borderline: data are multivariate clinical time series rather than static tabular rows; an MNIST demo is an appendix only.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "The CFs provide a means for a physician to interrogate and understand the assessments of an ML model.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "yes",
+  "note": "Paper title and abstract frame CFs as explanations of a model decision to physicians; no claim that the changes are actions for patients (CF is about what would have changed the model's intervention prediction). Printed changes: systolic blood pressure (Fig 1, Fig 6), DiCE changes heart rate and SpO2 (Fig 3/4). Sparsity is a loss term, not a feature restriction. Actionability metric coded yes because it reports plausibility (log-likelihood under KDE, Table 2) and physician-rated plausibility/relevance; this is physiological plausibility, not actionability in the recourse sense, so a stricter reading would code no."
+ },
+ {
+  "id": "S42",
+  "eligible": "yes",
+  "eligible_reason": "Nearest-instance counterfactual explanations (NICE) for an MLP ensemble predicting adverse labor outcomes from 34 tabular maternal, fetal, obstetric and intrapartum risk factors (1457 real labor cases; CTGAN augmentation for training only).",
+  "intended_use": "advice",
+  "intended_use_quote": "relatively few changes (average sparsity of 2.5) were sufficient to flip predictions, providing actionable recommendations rather than opaque risk scores.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "ABNFHRTOTAL (abnormal fetal heart rate total)",
+    "role": "indicator",
+    "direction_if_stated": "reduce (set to 0 in example)"
+   },
+   {
+    "feature": "ABNDECTOTAL / ABNDECELTOTAL (abnormal FHR decelerations)",
+    "role": "indicator",
+    "direction_if_stated": "reduce"
+   },
+   {
+    "feature": "ABSENTACCELTOTAL (absence of FHR accelerations)",
+    "role": "indicator",
+    "direction_if_stated": "reduce"
+   },
+   {
+    "feature": "ABNVARTOTAL (abnormal FHR variability)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "EXUATOTAL (excessive uterine activity / contractions)",
+    "role": "treatable",
+    "direction_if_stated": "reduce / keep in normal range"
+   },
+   {
+    "feature": "Fetal weight",
+    "role": "immutable",
+    "direction_if_stated": "reduce"
+   },
+   {
+    "feature": "Parity",
+    "role": "immutable",
+    "direction_if_stated": "0 to 1"
+   },
+   {
+    "feature": "Bradycardia",
+    "role": "indicator",
+    "direction_if_stated": "prevent (absent)"
+   },
+   {
+    "feature": "Labor hours",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Short stature (maternal)",
+    "role": "immutable",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Fig. 8b: \"altering only the abnormal fetal heart rate value (ABNFHRTOTAL) is sufficient\" to flip abnormal to normal; Fig. 8c changes fetal weight and parity (0 to 1) plus FHR accelerations/decelerations.",
+  "restricts_features": "no",
+  "restricts_quote": "While the current implementation does not account for the actionability of the usually immutable features (such as fetal weight), it focuses on what-if scenarios with minimal changes",
+  "reports_actionability_metric": "no",
+  "note": "Framing mixes advice ('minimal intervention required', 'features that are frequently recommended to be changed', 'potential interventions') with an admission that actionability is not handled ('Future work will address the actionability of the CEs'); coded advice because the discussion explicitly calls them actionable recommendations. Roles: FHR pattern variables are fetal-status measurements (indicator); uterine activity coded treatable because clinicians modulate it (oxytocin/tocolysis), ambiguous; fetal weight coded immutable following the authors' own 'usually immutable'; labor hours coded indicator (measure of labor course), ambiguous. Table 6 lists the 10 most frequently changed features. Only distance and sparsity metrics (Table 5)."
+ },
+ {
+  "id": "S38",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for an ANN/DNN stacking model diagnosing lung cancer from routine tabular clinical data.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Counterfactual explanations help identify features contributing to misdiagnoses by exposing sources of confusion in the model's decisions.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "DiCE is used only in the Error Analysis section on false positives/negatives. Table 4 (FP to TN): Rheumatoid, Pneumonia, Wheezing, Expose_to_Chemicals; Table 5 (FN to TP): Pattern_of_Consumption, Lymphs, given as average change magnitudes. No statement restricting features to vary; no actionability/feasibility measure."
+ },
+ {
+  "id": "S33",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactuals (MOC, NICE, What-If via R counterfactuals package) for NB/RF/SVM heart-disease models on BRFSS self-reported health-survey data.",
+  "intended_use": "advice",
+  "intended_use_quote": "the stability of model predictions in 'What-If' scenarios can inform patient counseling, providing personalized advice on lifestyle changes.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "MentalHealth (days of poor mental health)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "DiffWalking (difficulty walking)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Diabetic",
+    "role": "indicator",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "Only aggregate statement: \"The CFs give a higher emphasis on mental health, difficulty walking, and diabetes, as blood pressure was not present.\" No individual counterfactual is printed, so it cannot be checked whether any CF changes these without a lever.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Title, keywords ('lifestyle medicine') and discussion frame CFs as lifestyle advice and future 'recommendation of these CFs through personalized medicine interfaces'. Features_printed coded yes only on the strength of one discussion sentence naming emphasised features; base cases (Table 7) are printed but the CF instances are not, results are aggregate Gower distance and number of changed features. Table 5 lists actionability and feasibility as concepts but neither is measured. Quote apostrophes rendered as straight quotes; source uses curly quotes."
+ },
+ {
+  "id": "S27",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a random-forest model predicting post-cranioplasty complications from tabular multicentre clinical data (alongside DML/T-learner causal effect estimation).",
+  "intended_use": "advice",
+  "intended_use_quote": "First, DiCE was used to simulate hypothetical adjustments in clinically actionable variables and to explore whether such changes could influence model-predicted complication risks.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Subcutaneous negative-pressure (N-P) drainage",
+    "role": "intervention",
+    "direction_if_stated": "use"
+   },
+   {
+    "feature": "Cranioplasty material (titanium mesh)",
+    "role": "intervention",
+    "direction_if_stated": "use titanium mesh"
+   }
+  ],
+  "outcome_targeting": "no",
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "DiCE was used to simulate hypothetical adjustments in clinically actionable variables",
+  "reports_actionability_metric": "no",
+  "note": "Framed as surgical decision support ('providing guidance for surgical decision-making'). Text: 'modifying either the drainage method or the cranioplasty material alone was sufficient to convert a high-risk prediction into a low-risk outcome' (Fig. 5d radar plot, two scenarios). Restriction is implied by 'adjustments in clinically actionable variables' rather than an explicit features_to_vary statement; could be coded unclear. Radar plot content beyond these two variables not described in text."
+ },
+ {
+  "id": "S20",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for LightGBM HCV stage classifier on the UCI HCV tabular laboratory dataset (615 patients).",
+  "intended_use": "unclear",
+  "intended_use_quote": "Counterfactual explanations answer the clinical question: what minimal changes to biochemical markers would shift a predicted stage to a more favourable outcome?",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "ALB (albumin)",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   },
+   {
+    "feature": "BIL (bilirubin)",
+    "role": "indicator",
+    "direction_if_stated": "increase (Patient A); decrease (Patient C)"
+   },
+   {
+    "feature": "AST",
+    "role": "indicator",
+    "direction_if_stated": "increase (Patient B); decrease (Fig. 20 CF3)"
+   },
+   {
+    "feature": "GGT",
+    "role": "indicator",
+    "direction_if_stated": "increase (Patient B); decrease (Fig. 20 CF4)"
+   },
+   {
+    "feature": "ALP",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   },
+   {
+    "feature": "ALT",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "CHOL (cholesterol)",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "CREA (creatinine)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "PROT (protein)",
+    "role": "indicator",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 5 Patient A (Cirrhosis to Donor/Control): ALB +2.461 SD and BIL +2.176 SD only; Patient C (Fibrosis to Donor/Control): ALP +2.960 SD, BIL -0.699 SD. No lever/treatable/intervention variable exists in the feature set.",
+  "restricts_features": "yes",
+  "restricts_quote": "Age and Sex were declared immutable through the features_to_vary argument, so DiCE was permitted to alter only the ten modifiable biochemical markers.",
+  "reports_actionability_metric": "no",
+  "note": "Both readings defensible: the paper calls the liver markers 'modifiable' and frames CFs as minimal changes toward a 'more favourable outcome' and compares them with DAA therapy responses, but also states 'These counterfactual outputs are exploratory—they are not treatment recommendations' and 'should be read as model-space decision-boundary explanations'. ALT, CHOL, CREA, PROT changed only in Fig. 20 CF1/CF2 (not plotted). CHOL coded treatable per protocol default though here it acts as a liver-synthesis marker. permitted_range (±3.5 SD) applied; the text says all final values fell within it but no violation rate/feasibility measure is reported."
+ },
+ {
+  "id": "S14",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for CatBoost / SLOA-CatBoost gallstone classifier on tabular clinical (bioimpedance and laboratory) gallstone dataset.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Lastly, we have utilized LIME and DiCE for misclassification analysis.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "A DiCE explanation has been performed with these specific features to better understand their contribution to individual predictions.",
+  "reports_actionability_metric": "no",
+  "note": "CFs generated for misclassified instances (73, 176, 116, 218) and flip predictions toward the true class; changed features are CRP and Vitamin D only (Tables 9, 10, 16, 17). Methods section says DiCE 'provides actionable insights', but the results use CFs solely to analyse the model's decision boundary. Restriction is to the two top SHAP features, not an actionability constraint."
+ },
+ {
+  "id": "S10",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for an XGBoost neonatal hyperbilirubinemia risk model on tabular clinical features (TSB, gestational age, postnatal age, birth weight, feeding, maternal health). Caution: the text calls the data 'a simulated data of neonates' from Kaggle 'enhanced and resampled', while also calling it 'publicly available, anonymized data'; if judged synthetic-only this paper should be excluded.",
+  "intended_use": "advice",
+  "intended_use_quote": "DiCE counterfactual research reduced risk score from 0.83 to 0.46, suggesting treatment.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Total serum bilirubin (TSB)",
+    "role": "indicator",
+    "direction_if_stated": "decrease 18.5 to 14.2 mg/dL"
+   },
+   {
+    "feature": "Gestational age",
+    "role": "immutable",
+    "direction_if_stated": "increase 34 to 36 weeks"
+   },
+   {
+    "feature": "Postnatal age",
+    "role": "immutable",
+    "direction_if_stated": "increase 36 to 60 h"
+   },
+   {
+    "feature": "Birth weight",
+    "role": "immutable",
+    "direction_if_stated": "increase 2.1 to 2.6 kg"
+   },
+   {
+    "feature": "Feeding type",
+    "role": "lever",
+    "direction_if_stated": "mixed to exclusive breastfeeding"
+   },
+   {
+    "feature": "Maternal health status",
+    "role": "immutable",
+    "direction_if_stated": "mild complications to normal"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Methods: \"small reductions in TSB levels or increases in postnatal age could shift a neonate from high-risk to moderate-risk categories\"; Table 10 changes TSB 18.5 to 14.2 mg/dL and gestational age 34 to 36 weeks.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Advice framing also in 'Targeted therapeutic improvements lower anticipated risk, as shown by the DiCE counterfactual (0.46)' and 'Improving physiological maturity and reducing TSB may minimize risk'. TSB directly defines the outcome (indicator). Maternal health status coded immutable (prenatal exposure from the neonate's perspective); could be read as indicator. Feeding type change could not plausibly produce the TSB drop shown, so outcome targeting stands. No feature restriction or feasibility metric reported."
+ },
+ {
+  "id": "S03",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a stacking classifier of five respiratory health states from tabular symptom and vital-sign data (Kaggle 'Holistic Health & Lifestyle Score Dataset'; ADASYN only on training data).",
+  "intended_use": "advice",
+  "intended_use_quote": "the Diverse Counterfactual Explanations (DiCE) allowed taking practical actions by determining the least feature modifications necessary to yield changes in disease predictions.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Symptom_1 / Symptom_2 / Symptom_3 (encoded symptoms, e.g. cough, shortness of breath, headache, sore throat)",
+    "role": "indicator",
+    "direction_if_stated": "category change"
+   },
+   {
+    "feature": "Heart_Rate_bpm",
+    "role": "indicator",
+    "direction_if_stated": "e.g. 106 to 61 (Pneumonia to Flu); 98 to 110 (Cold to Pneumonia)"
+   },
+   {
+    "feature": "Body_Temperature_C",
+    "role": "indicator",
+    "direction_if_stated": "decrease toward Cold/Bronchitis; increase toward Flu/Pneumonia"
+   },
+   {
+    "feature": "Oxygen_Saturation_%",
+    "role": "indicator",
+    "direction_if_stated": "decrease (Cold to Bronchitis, Cold to Healthy); increase toward Cold"
+   },
+   {
+    "feature": "bp_systolic / bp_diastolic",
+    "role": "treatable",
+    "direction_if_stated": "diastolic increase toward Healthy"
+   },
+   {
+    "feature": "Age",
+    "role": "immutable",
+    "direction_if_stated": "increase 59 to 94 (Pneumonia to Healthy)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "\"the Pneumonia case only required a dramatic drop in Heart Rate (from 106 bpm to 61 bpm)\" to become Flu; Pneumonia to Healthy by Age 59 to 94 plus Symptom_1 change (Table 9).",
+  "restricts_features": "yes",
+  "restricts_quote": "Vital features could vary freely, while Age was restricted to remain constant or increase to maintain physiological realism.",
+  "reports_actionability_metric": "no",
+  "note": "Strong advice framing (abstract: 'creates an individualized intervention approach', 'proscriptive, action-based'; section 5: 'clear roadmap of what to do'). Outcome here is a diagnosis class, so symptoms and vitals that define the diagnosis are indicators. Blood pressure coded treatable per protocol default, though in a respiratory model it functions as a status sign. Only Age is constrained (and only to non-decrease, which still allows the 59 to 94 jump). No actionability metric."
+ }
+]

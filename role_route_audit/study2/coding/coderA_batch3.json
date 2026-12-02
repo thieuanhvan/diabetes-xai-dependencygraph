@@ -1,0 +1,253 @@
+[
+ {
+  "id": "S07",
+  "eligible": "yes",
+  "eligible_reason": "Generates counterfactual paths (framed as counterfactual explanation) over tabular patient-day behavioural records of two T1D cohorts, with a per-patient ridge predictor of TIR estimating outcomes along each path.",
+  "intended_use": "advice",
+  "intended_use_quote": "a CE tells the individual what to change, which makes it the form of explanation a patient can act on.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Daily carbohydrate intake",
+    "role": "lever",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Carbohydrates per meal",
+    "role": "lever",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Inter-meal interval",
+    "role": "lever",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Daily insulin dose",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Bolus dose per meal",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Bolus timing offset",
+    "role": "lever",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "no",
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "only quantities the individual can directly modify are included.",
+  "reports_actionability_metric": "yes",
+  "note": "Eligibility borderline: paths are built from observed states and outcomes ('No classifier appears anywhere in construction'); the predictor only annotates paths. Coded eligible because the paper frames itself as counterfactual explanation for a predictive outcome model on tabular health records. Changed features are the six behavioural features (Table I, Fig. 4 per-feature change in MCID units); no individual worked example with directions. Insulin dose coded treatable per protocol ('medication dose') although in T1D the patient self-doses; could be argued lever. Physiological measurements and outcome excluded by design. Actionability metrics: per-step change in MCID units, share of paths with a step above the feasibility threshold epsilon."
+ },
+ {
+  "id": "S12",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals (within LICE) for a gradient boosting diabetes classifier on BRFSS2015 tabular health-survey data.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Accordingly, these explanations are treated as diagnostic evidence for model refinement rather than clinically actionable recommendations.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "Only GenHlth, HighBP, HighChol, and BMI were permitted to vary; all remaining features were held fixed.",
+  "reports_actionability_metric": "yes",
+  "note": "Counterfactuals generated for out-of-fold false negatives to derive interaction features and sample weights. Changed features reported at aggregate level (GenHlth, HighBP, HighChol, BMI confirmed as changed in >=30% of FN cases); per protocol, roles not listed for model_inspection. Constraint-violation count reported (71 BMI rows at 45.1 vs training max 45.0), coded as an actionability/constraint metric. Paper uses 'counterfactual recourse' wording but explicitly disclaims clinical actionability."
+ },
+ {
+  "id": "S16",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for misclassified (FP/FN) cases of a gradient boosting diabetes classifier on BRFSS2015 tabular survey data.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "LIME was used to characterize the local reasons for each error and DiCE to identify the decision boundary with diversity, feasibility-constrained counterfactuals as diagnostic instruments.",
+  "features_printed": "no",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "Features to vary were initially restricted to the instance’s LIME-identified top-k features.",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals used for error analysis and to guide feature reweighting/threshold calibration. Paper uses 'actionable recourse' wording but no action claim to patients. Only the permitted 'plausible feature set' (HighBP, HighChol, GenHlth, BMI; Age, Income immutable) is printed, not which features the counterfactuals actually changed; only stability metrics (cosine, Spearman, Jaccard) reported in Table 6, so features_printed coded no. No actionability/feasibility metric."
+ },
+ {
+  "id": "S25",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for clinical and non-clinical CVD classifiers on UCI Heart Disease tabular data (Cleveland / multi-region).",
+  "intended_use": "advice",
+  "intended_use_quote": "For the non-clinical Model, which relies on self-reported and basic health data, the counterfactuals provide actionable lifestyle targets.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Chest pain type (cp)",
+    "role": "indicator",
+    "direction_if_stated": "4 (asymptomatic) to 1 (typical angina) or 2"
+   },
+   {
+    "feature": "Exercise-induced angina",
+    "role": "indicator",
+    "direction_if_stated": "yes to no"
+   },
+   {
+    "feature": "ST slope",
+    "role": "indicator",
+    "direction_if_stated": "3 to 1"
+   },
+   {
+    "feature": "ST depression (oldpeak)",
+    "role": "indicator",
+    "direction_if_stated": "1.5 to 0.0"
+   },
+   {
+    "feature": "Maximum heart rate (thalach)",
+    "role": "indicator",
+    "direction_if_stated": "105 to 183 (increase)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Non-clinical model, counterfactual 1: chest pain type 4 to 2 and exercise-induced angina yes to no flips Disease (0.86) to Healthy (0.45), with no lever, treatable or intervention feature changed (Table 4).",
+  "restricts_features": "yes",
+  "restricts_quote": "Note that Age and Sex were held constant to ensure physiological plausibility.",
+  "reports_actionability_metric": "no",
+  "note": "Table 4 is the worked example. All changed features are symptoms or exercise-test results that directly measure heart disease (protocol lists ST slope and max heart rate in an exercise test as indicator). Paper frames raising max heart rate as 'increasing cardiovascular fitness' and eliminating angina as a lifestyle target, i.e. the outcome-defining measurements are presented as advice. Abstract also says counterfactuals 'revealed actionable preventive measures'."
+ },
+ {
+  "id": "S30",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactual explanations for a Random Forest miscarriage-risk classifier on a tabular maternal records dataset (1,000,000 samples from a GitHub repository).",
+  "intended_use": "advice",
+  "intended_use_quote": "These explanations highlight actionable variables, such as physical activity, BMI, and maternal age, that may serve as potential targets for clinical intervention.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Activity level",
+    "role": "lever",
+    "direction_if_stated": "increase (2 to 3) in scenarios 1 and 2; decrease in scenario 3"
+   },
+   {
+    "feature": "BMI",
+    "role": "lever",
+    "direction_if_stated": "increase (scenarios 2 and 3)"
+   },
+   {
+    "feature": "Age",
+    "role": "immutable",
+    "direction_if_stated": "decrease (younger), scenario 3"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Scenario 3: a younger maternal age with higher BMI and lower activity flips predicted miscarriage risk from 1 to 0; age is immutable and no co-changed lever can produce it.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals shown in Figure 3 and described in text. Paper explicitly lists maternal age among 'actionable variables' and potential intervention targets. Outcome targeting coded yes on the immutable branch of the rule (age changed); the counterfactual also changes BMI and activity, so a coder reading the rule strictly as 'only indicator/immutable changed' could code no. No feature restriction; conclusion says constraints should be implemented in future work. Dataset provenance unclear (GitHub repository, 1,000,000 samples, body temperature > 31 °C in anchors); not stated to be synthetic, so kept eligible."
+ },
+ {
+  "id": "S36",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for XGBoost dengue classifiers on the Predictive Clinical Dengue tabular dataset (blood test results).",
+  "intended_use": "unclear",
+  "intended_use_quote": "DiCE can help doctors make treatments more precise by identifying the required adjustments in WBC and platelet levels",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "WBC count",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   },
+   {
+    "feature": "Platelet count",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Hemoglobin",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Sex",
+    "role": "immutable",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Index 795, GJO-XGBoost: counterfactuals raise WBC count (e.g. to 9485.8) and set platelet count, flipping prediction from dengue-positive (1) to negative (0); only lab indicators change.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Mixed framing: the DiCE section states the purpose is to 'convert the wrong classification into a correct classification' (misclassification analysis, model_inspection), while the discussion presents the same counterfactuals as treatment adjustments for doctors (advice), with the caveat that direct implementation 'requires more and deeper studies'. Coded unclear. Table 22: FOX-XGBoost counterfactuals also change Sex (values 2/0), an immutable feature. WBC, platelet count and hemoglobin are lab results that directly characterise dengue, coded indicator. No features_to_vary or immutability restriction reported."
+ },
+ {
+  "id": "S40",
+  "eligible": "yes",
+  "eligible_reason": "Hybrid enumeration/NICE/MOC counterfactuals for a gradient-boosted classifier of PASC-related HF admission on EHR diagnosis, lab and medication features.",
+  "intended_use": "advice",
+  "intended_use_quote": "Our model accurately stratifies the risk of PASC-HF admission among HF patients and identifies actionable clinical targets that can inform individualized prevention strategies",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Hypertension (diagnosis)",
+    "role": "indicator",
+    "direction_if_stated": "present to absent"
+   },
+   {
+    "feature": "Chronic kidney disease (diagnosis)",
+    "role": "indicator",
+    "direction_if_stated": "present to absent"
+   },
+   {
+    "feature": "Diabetes mellitus (diagnosis)",
+    "role": "indicator",
+    "direction_if_stated": "present to absent"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Figure 1c Case 3: 54-year-old male with poorly controlled diabetes; counterfactual 'no diabetes' lowers predicted PASC-HF risk from 72% to 15%, with all other features held constant.",
+  "restricts_features": "yes",
+  "restricts_quote": "fixed features must remain at their original values within numerical tolerance",
+  "reports_actionability_metric": "no",
+  "note": "All three presented counterfactuals toggle a comorbidity diagnosis (binary presence/absence) from present to absent, which the protocol codes as diagnosis history (indicator). Hypertension is a diagnosis code here, not a blood-pressure value; one could argue treatable. The method defines fixed vs actionable features, but the paper does not list which features were fixed in the application. Paper acknowledges 'the framework assumes that feature modifications represent achievable clinical interventions'. No actionability metric reported (only post-hoc constraint validation)."
+ },
+ {
+  "id": "S47",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactual instances (Google What-If Tool, nearest point with opposite outcome) for a Random Forest CKD classifier on tabular medical history and laboratory data.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "This process allowed the study to explain and interpret the model locally while ensuring thorough coverage of the data distribution.",
+  "features_printed": "yes",
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals are nearest observed instances of the opposite class for 10 prototypes (all no-CKD), so they move toward CKD; used to interpret model reasoning (Tables 2-3: hypertension, antihypertensive and ACEI/ARB medication; diabetes and diabetic medication). No action claim. Roles not listed per protocol for model_inspection."
+ },
+ {
+  "id": "S51",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactual recommendations for a logistic regression diabetes-onset model on Slovenian primary care EHR data (FINDRISC items, glucose, BMI, waist).",
+  "intended_use": "advice",
+  "intended_use_quote": "suggested actions using counterfactual explanations generated by the DiCE framework [38] that patients can take to reduce the predicted risk of diabetes.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Physical activity level",
+    "role": "lever",
+    "direction_if_stated": "low to moderate (presented as 'exercise daily for 30 minutes')"
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": null,
+  "restricts_features": "yes",
+  "restricts_quote": "we considered generating counterfactuals for only actionable health variables instead of non-actionable variables.",
+  "reports_actionability_metric": "yes",
+  "note": "The actual VC4 recommendation lists appear only in dashboard figures (Figures 1 and 3), not readable in the text file; the text gives physical activity as the illustrative counterfactual recommendation. 'Actionable health variables' are defined as patient-controllable (BMI, waist circumference, physical activity); blood glucose is in the model and participants used what-if on blood sugar in VC2/VC3, but it is not shown whether DiCE in VC4 varied blood glucose, so outcome_targeting coded unclear. Feasibility label (easy/difficult by +/-10% change or adjacent ordinal step) counted as an actionability metric; user-study ratings of actionability also reported."
+ }
+]

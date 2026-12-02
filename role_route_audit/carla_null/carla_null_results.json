@@ -1,0 +1,57 @@
+{
+  "n_cf_with_changes": 988,
+  "carla_violation_cf": 0,
+  "fully_unactionable": 111,
+  "fully_unactionable_flagged_by_carla": 0,
+  "ustun_infeasible_audited_actionset": 0,
+  "ustun_infeasible_tier_actionset": 463,
+  "obs_indicator_share_changes": 0.22302631578947368,
+  "auc": 0.823318976585703,
+  "reliance_weights": {
+    "BMI": 0.2462,
+    "GenHlth": 0.2338,
+    "HighBP": 0.1697,
+    "HighChol": 0.0897,
+    "DiffWalk": 0.0486,
+    "Income": 0.0485,
+    "PhysActivity": 0.0412,
+    "PhysHlth": 0.0259,
+    "MentHlth": 0.0192,
+    "Smoker": 0.0171,
+    "Fruits": 0.0155,
+    "Education": 0.0136,
+    "HvyAlcoholConsump": 0.0129,
+    "Veggies": 0.0057,
+    "CholCheck": 0.0054,
+    "NoDocbcCost": 0.0051,
+    "AnyHealthcare": 0.002
+  },
+  "null_uniform": {
+    "indicator_share_mean": 0.23492039473684212,
+    "indicator_share_95": [
+      0.21447368421052632,
+      0.25592105263157894
+    ],
+    "p_indicator_share_ge_obs": 0.876,
+    "fully_unact_mean": 193.105,
+    "fully_unact_95": [
+      169.0,
+      218.0
+    ],
+    "p_fully_unact_ge_obs": 1.0
+  },
+  "null_reliance": {
+    "indicator_share_mean": 0.32510822368421055,
+    "indicator_share_95": [
+      0.30328947368421055,
+      0.34671052631578947
+    ],
+    "p_indicator_share_ge_obs": 1.0,
+    "fully_unact_mean": 207.475,
+    "fully_unact_95": [
+      184.0,
+      230.02499999999986
+    ],
+    "p_fully_unact_ge_obs": 1.0
+  }
+}

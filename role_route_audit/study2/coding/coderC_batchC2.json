@@ -1,0 +1,568 @@
+[
+ {
+  "id": "S30",
+  "presented_cfs": [
+   {
+    "where": "Fig 3 + Sec 4.2 text, scenario 1",
+    "changed": [
+     {
+      "feature": "Activity level",
+      "role": "lever",
+      "before_after_if_given": "2 -> 3"
+     }
+    ]
+   },
+   {
+    "where": "Fig 3 + Sec 4.2 text, scenario 2",
+    "changed": [
+     {
+      "feature": "Activity level",
+      "role": "lever",
+      "before_after_if_given": "increased"
+     },
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "higher"
+     }
+    ]
+   },
+   {
+    "where": "Fig 3 + Sec 4.2 text, scenario 3",
+    "changed": [
+     {
+      "feature": "Age",
+      "role": "immutable",
+      "before_after_if_given": "younger"
+     },
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "higher"
+     },
+     {
+      "feature": "Activity level",
+      "role": "lever",
+      "before_after_if_given": "decreased"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "No indicator feature changes in any of the three DiCE scenarios (Sec 4.2, Fig 3): only activity, BMI, age.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Sec 4.2 third scenario: 'a younger age and higher BMI, even with a decreased activity level' flips the prediction; age is changed.",
+  "ot_summary_only": "no",
+  "role_flags": "Activity level coded lever; BMI coded lever per protocol.",
+  "note": "Values partly only in Fig 3 image; read from text description."
+ },
+ {
+  "id": "S33",
+  "presented_cfs": [],
+  "ot_indicator": "unclear",
+  "ot_indicator_evidence": "No individual CF printed. Only aggregate statement (Discussion): 'CFs give a higher emphasis on mental health, difficulty walking, and diabetes'. Table 4 is a toy NICE example; Figs 2-3 show distances/counts.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "No individually presented CF changes an immutable feature; none printed at all.",
+  "ot_summary_only": "yes",
+  "role_flags": "Named in summary: MentalHealth days, DiffWalking, Diabetic = indicator (diagnosis history/symptom); BMI, Smoking, SleepTime, PhysicalActivity = lever. Base cases in Table 7, CFs themselves not shown.",
+  "note": "Only indicator evidence is the summary sentence on which features CFs emphasise, with no co-change information. 5c = yes so 5a = unclear."
+ },
+ {
+  "id": "S36",
+  "presented_cfs": [
+   {
+    "where": "Table 22, GJO-XGBoost CF1-5 (index 795)",
+    "changed": [
+     {
+      "feature": "WBC count",
+      "role": "indicator",
+      "before_after_if_given": "CF values 9485.8, 6522.0, 8253.6, 8878.2, 8561.3; original not printed"
+     },
+     {
+      "feature": "Platelet count",
+      "role": "indicator",
+      "before_after_if_given": "328247.8, 328391.2, 94799.9, 190000, 190000"
+     }
+    ]
+   },
+   {
+    "where": "Table 22, FOX-XGBoost CF1-5",
+    "changed": [
+     {
+      "feature": "Sex",
+      "role": "immutable",
+      "before_after_if_given": "CF values 2,2,0,2,2 (changed in all five)"
+     },
+     {
+      "feature": "Hemoglobin",
+      "role": "indicator",
+      "before_after_if_given": "15.6, 14.9, 14.9, 14.9, 14.9"
+     },
+     {
+      "feature": "WBC count",
+      "role": "indicator",
+      "before_after_if_given": "7758.2, 5165.6, 7245.9, 8431.5, 8424.9"
+     },
+     {
+      "feature": "Platelet count",
+      "role": "indicator",
+      "before_after_if_given": "190000 in all"
+     }
+    ]
+   },
+   {
+    "where": "Table 22, SLO-XGBoost CF1-5",
+    "changed": [
+     {
+      "feature": "Hemoglobin",
+      "role": "indicator",
+      "before_after_if_given": "14.9, 16.0, 14.9, 14.9, 15.0"
+     },
+     {
+      "feature": "WBC count",
+      "role": "indicator",
+      "before_after_if_given": "7836.6, 8347.0, 5855.3, 5537.4, 8030.4"
+     },
+     {
+      "feature": "Platelet count",
+      "role": "indicator",
+      "before_after_if_given": "190000 in all"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 22 (index 795): CFs change only WBC, platelet, hemoglobin counts (dengue diagnostic labs); no lever/treatable/intervention feature co-changed. Text: 'each framework consistently increases WBC Count'.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Table 22 FOX-XGBoost CFs 1-5 list Sex values (2,2,0,2,2), i.e. sex is changed in the counterfactuals.",
+  "ot_summary_only": "no",
+  "role_flags": "WBC, platelets, hemoglobin = indicator (blood counts that define dengue detection). Sex coding 0/2 odd; original value not shown, but entry shown as changed.",
+  "note": "CFs are for one misclassified test case (index 795). Original feature values not printed, only CF values."
+ },
+ {
+  "id": "S40",
+  "presented_cfs": [
+   {
+    "where": "Fig 1c caption, Case 1",
+    "changed": [
+     {
+      "feature": "Hypertension (diagnosis present -> absent)",
+      "role": "indicator",
+      "before_after_if_given": "HTN yes -> no; risk 74% -> 8%"
+     }
+    ]
+   },
+   {
+    "where": "Fig 1c caption, Case 2",
+    "changed": [
+     {
+      "feature": "Chronic kidney disease (present -> absent)",
+      "role": "indicator",
+      "before_after_if_given": "risk 74% -> 34%"
+     }
+    ]
+   },
+   {
+    "where": "Fig 1c caption, Case 3 + Results text",
+    "changed": [
+     {
+      "feature": "Diabetes mellitus (present -> absent)",
+      "role": "indicator",
+      "before_after_if_given": "risk 72% -> 15%"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Fig 1c: counterfactuals 'no HTN', 'no CKD', 'no diabetes' toggle diagnoses off, 'all other clinical features remain constant'; no lever/treatment co-changed.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Changed features are comorbidity diagnoses (Fig 1c); framework fixes demographic features F.",
+  "ot_summary_only": "no",
+  "role_flags": "Diagnosis presence = indicator under protocol ('diagnosis history'). HTN is borderline treatable (clinician-managed); CKD and diabetes are chronic, not reversible by any listed action. Coded yes on CKD and diabetes at least.",
+  "note": "Treatment variables are described as in the actionable set in methods but none appears in a presented CF."
+ },
+ {
+  "id": "S41",
+  "presented_cfs": [
+   {
+    "where": "Fig 14 + Sec 3.6 text (non-diabetic -> diabetic, 3 CFs)",
+    "changed": [
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "20.0 -> up to 72.2 (all three CFs)"
+     },
+     {
+      "feature": "PhysHlth (days poor physical health)",
+      "role": "indicator",
+      "before_after_if_given": "rise to 14.3 in one CF"
+     }
+    ]
+   },
+   {
+    "where": "Fig 15 + text (diabetic -> non-diabetic, 3 CFs)",
+    "changed": [
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "72 -> 14.5 (CF3)"
+     },
+     {
+      "feature": "PhysHlth",
+      "role": "indicator",
+      "before_after_if_given": "30 -> 26.6 (CF3)"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Fig 14/15 text: PhysHlth changes only together with a large BMI change in the same CF (BMI 72 -> 14.5, PhysHlth 30 -> 26.6); weight change is a plausible route to physical-health days.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Text: 'Age, Smoker, HeartDiseaseorAttack, HighBP remain unchanged' (Fig 14); 'all other features remain unchanged' (Fig 15).",
+  "ot_summary_only": "no",
+  "role_flags": "PhysHlth = indicator (days of poor health). BMI values 72.2 and 14.5 implausible, but not a role question. Borderline: BMI as route to PhysHlth is coder judgement.",
+  "note": "Only partial values readable in text; figures are images. Fig 14 is the wrong-direction CF (towards diabetes)."
+ },
+ {
+  "id": "S42",
+  "presented_cfs": [
+   {
+    "where": "Fig 8a + Sec 4.7",
+    "changed": [
+     {
+      "feature": "ABNFHRTOTAL (abnormal fetal heart rate)",
+      "role": "indicator",
+      "before_after_if_given": "not given"
+     },
+     {
+      "feature": "ABNDECTOTAL (abnormal decelerations)",
+      "role": "indicator",
+      "before_after_if_given": "not given"
+     }
+    ]
+   },
+   {
+    "where": "Fig 8b",
+    "changed": [
+     {
+      "feature": "ABNFHRTOTAL",
+      "role": "indicator",
+      "before_after_if_given": "not given"
+     }
+    ]
+   },
+   {
+    "where": "Fig 8c",
+    "changed": [
+     {
+      "feature": "Fetal weight (4.7 kg, reduced)",
+      "role": "immutable",
+      "before_after_if_given": "reduced"
+     },
+     {
+      "feature": "Parity",
+      "role": "immutable",
+      "before_after_if_given": "0 -> 1"
+     },
+     {
+      "feature": "Absent FHR acceleration / deceleration",
+      "role": "indicator",
+      "before_after_if_given": "lowered"
+     }
+    ]
+   },
+   {
+    "where": "Fig 8d",
+    "changed": [
+     {
+      "feature": "Bradycardia",
+      "role": "indicator",
+      "before_after_if_given": "prevented"
+     },
+     {
+      "feature": "Abnormal FHR deceleration and total",
+      "role": "indicator",
+      "before_after_if_given": "reduced"
+     },
+     {
+      "feature": "Fetal weight",
+      "role": "immutable",
+      "before_after_if_given": "slight reduction"
+     }
+    ]
+   },
+   {
+    "where": "Fig 8e",
+    "changed": [
+     {
+      "feature": "Excessive uterine contractions (EXUATOTAL)",
+      "role": "treatable",
+      "before_after_if_given": "substantial reduction"
+     }
+    ]
+   },
+   {
+    "where": "Fig 8f",
+    "changed": [
+     {
+      "feature": "Uterine contractions",
+      "role": "treatable",
+      "before_after_if_given": "stabilised to normal"
+     },
+     {
+      "feature": "Absent FHR acceleration / deceleration",
+      "role": "indicator",
+      "before_after_if_given": "lowered"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Fig 8a, 8b, 8d: CFs change only fetal-heart-rate findings (ABNFHRTOTAL, decelerations, bradycardia); no intervention co-changed. 8f adds uterine contractions, a treatable.",
+  "ot_immutable": "yes",
+  "ot_immutable_evidence": "Fig 8c: 'parity = 1 instead of 0' and reduced fetal weight; text: 'does not account for the actionability of the usually immutable features (such as fetal weight)'.",
+  "ot_summary_only": "no",
+  "role_flags": "Contraction count coded treatable (oxytocin management) with doubt; FHR features indicator (monitoring findings). Fetal weight in labour coded immutable, as authors say.",
+  "note": "Fig 8 is an image; features and directions taken from the caption and Sec 4.7 text. Table 6 (frequency of changed features) is summary only and not used."
+ },
+ {
+  "id": "S43",
+  "presented_cfs": [
+   {
+    "where": "Fig 3 + Results text (high-risk patient)",
+    "changed": [
+     {
+      "feature": "Hemoglobin",
+      "role": "treatable",
+      "before_after_if_given": "abnormal -> normal"
+     },
+     {
+      "feature": "Serum calcium",
+      "role": "treatable",
+      "before_after_if_given": "abnormal -> normal"
+     },
+     {
+      "feature": "Serum potassium",
+      "role": "treatable",
+      "before_after_if_given": "abnormal -> normal"
+     },
+     {
+      "feature": "White blood cell count",
+      "role": "treatable",
+      "before_after_if_given": "abnormal -> normal; risk 74% -> 49%"
+     }
+    ]
+   },
+   {
+    "where": "eFigure 4 (low-risk patient)",
+    "changed": [
+     {
+      "feature": "Several normal pre-operative labs",
+      "role": "treatable",
+      "before_after_if_given": "normal -> abnormal"
+     }
+    ]
+   },
+   {
+    "where": "Interactive what-if, Fig 6 text",
+    "changed": [
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "lowered; risk 12.2% -> 11.7%"
+     },
+     {
+      "feature": "Comorbidities (diabetes, hypertension)",
+      "role": "indicator",
+      "before_after_if_given": "adjusted"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Fig 3 text: only preoperative lab values change; these are coded treatable, not outcome-defining for prolonged ventilation. Fig 6 what-if changes comorbidities together with BMI.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Methods: variation restricted to preoperative laboratory features; no immutable feature changed in Fig 3 or eFig 4.",
+  "ot_summary_only": "no",
+  "role_flags": "Preoperative labs are borderline treatable/indicator: not the outcome-defining measure (prolonged ventilation), correctable by clinicians, so treatable; a stricter coder could say indicator and code yes. Fig 6 is a manual what-if, not generated CF.",
+  "note": "Individual CF values live in images; only the text summary is readable. Ambiguous 5a."
+ },
+ {
+  "id": "S48",
+  "presented_cfs": [
+   {
+    "where": "Scenario 1, Fig 5A",
+    "changed": [
+     {
+      "feature": "Beta-blocker at discharge (bisoprolol 4.59 mg)",
+      "role": "intervention",
+      "before_after_if_given": "none -> 4.59 mg; mortality 95% -> 38%"
+     }
+    ]
+   },
+   {
+    "where": "Scenario 2, Fig 5B",
+    "changed": [
+     {
+      "feature": "Clopidogrel at discharge",
+      "role": "intervention",
+      "before_after_if_given": "absent -> present; likelihood stays 95%"
+     }
+    ]
+   },
+   {
+    "where": "Supplementary Appendix scenario (SGLT2 inhibitor)",
+    "changed": [
+     {
+      "feature": "SGLT2 inhibitor",
+      "role": "intervention",
+      "before_after_if_given": "not available in text; appendix not read"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Scenarios 1 and 2 (Fig 5): CFs change only discharge drugs (beta-blocker, clopidogrel).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Fig 5A/B change only discharge medication features.",
+  "ot_summary_only": "no",
+  "role_flags": "Discharge drugs = intervention.",
+  "note": "SGLT2 scenario is in a supplement not in the full text provided."
+ },
+ {
+  "id": "S50",
+  "presented_cfs": [
+   {
+    "where": "Table 5 (patient B, DiCE)",
+    "changed": [
+     {
+      "feature": "currentMinGcs",
+      "role": "indicator",
+      "before_after_if_given": "8 -> 15"
+     },
+     {
+      "feature": "gcs24HoursMods (MODS organ score)",
+      "role": "indicator",
+      "before_after_if_given": "3 -> 2"
+     },
+     {
+      "feature": "respiratory24HoursMods (MODS organ score)",
+      "role": "indicator",
+      "before_after_if_given": "2 -> 1"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "yes",
+  "ot_indicator_evidence": "Table 5: CF changes GCS and organ-dysfunction scores that define MODS; no intervention feature is changed; text proposes 'verbal arousal, physical stimulation, and medication' and 'ventilator use' as routes only in prose.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Table 5 changes only GCS and organ scores (currentHour and others unchanged).",
+  "ot_summary_only": "no",
+  "role_flags": "Scores are outcome-defining measurements (modified MODS score) so indicator. Authors name routes in text but they are not features in the CF.",
+  "note": "Single worked CF (Table 5). Rule-screening for CFs mentioned (e.g. currentMinGcs <= 6) but not an immutable restriction."
+ },
+ {
+  "id": "S51",
+  "presented_cfs": [
+   {
+    "where": "Sec 3.1 text, VC4 design example",
+    "changed": [
+     {
+      "feature": "Physical activity level",
+      "role": "lever",
+      "before_after_if_given": "low -> moderate (shown as 'exercise daily for 30 minutes')"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Only the physical-activity example is described (Sec 3.1); dashboard figures not readable; DiCE restricted to actionable variables (BMI, waist, activity).",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Sec 3.1: counterfactuals generated 'for only actionable health variables'; age, gender, region excluded.",
+  "ot_summary_only": "no",
+  "role_flags": "BMI, waist circumference, physical activity = lever.",
+  "note": "No patient-level CF table in the text. A single design-illustration example, so 5a/5b = no with weak evidence; could be unclear."
+ },
+ {
+  "id": "S53",
+  "presented_cfs": [
+   {
+    "where": "Table 4, F1 -> C1 (63-year-old woman)",
+    "changed": [
+     {
+      "feature": "FBS",
+      "role": "indicator",
+      "before_after_if_given": "6.2 -> 4.5 mmol/L"
+     },
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "28.7 -> 25"
+     },
+     {
+      "feature": "sBP",
+      "role": "treatable",
+      "before_after_if_given": "133 -> 114"
+     },
+     {
+      "feature": "LDL",
+      "role": "treatable",
+      "before_after_if_given": "3.1 -> 3.0"
+     },
+     {
+      "feature": "HDL",
+      "role": "treatable",
+      "before_after_if_given": "1.1 -> 0.8"
+     },
+     {
+      "feature": "TG",
+      "role": "treatable",
+      "before_after_if_given": "1.5 -> 0.4"
+     },
+     {
+      "feature": "Total cholesterol",
+      "role": "treatable",
+      "before_after_if_given": "4.9 -> 3.8"
+     }
+    ]
+   },
+   {
+    "where": "Table 4, F2 -> C2 (55-year-old man)",
+    "changed": [
+     {
+      "feature": "FBS",
+      "role": "indicator",
+      "before_after_if_given": "5.8 -> 5.0"
+     },
+     {
+      "feature": "BMI",
+      "role": "lever",
+      "before_after_if_given": "44.1 -> 40"
+     },
+     {
+      "feature": "sBP",
+      "role": "treatable",
+      "before_after_if_given": "157 -> 134"
+     },
+     {
+      "feature": "TG",
+      "role": "treatable",
+      "before_after_if_given": "2.3 -> 2.0"
+     },
+     {
+      "feature": "Total cholesterol",
+      "role": "treatable",
+      "before_after_if_given": "5.9 -> 6.2"
+     }
+    ]
+   }
+  ],
+  "ot_indicator": "no",
+  "ot_indicator_evidence": "Table 4: FBS falls in C1 and C2 but BMI falls in the same CF (28.7 -> 25; 44.1 -> 40), a recognised route to fasting glucose (amendment example), plus sBP/lipids.",
+  "ot_immutable": "no",
+  "ot_immutable_evidence": "Table 4: age and gender are identical in factual and CF; abstract/Intro: non-controllable features such as age and sex constrained.",
+  "ot_summary_only": "no",
+  "role_flags": "FBS in T2DM model = indicator per protocol. BMI route is modest in size (3.7 and 4.1 kg/m2 against FBS 1.7 and 0.8 mmol/L); coded no. HTN diagnosis fixed. Table 2 gives group medians (summary), not used.",
+  "note": "Table 3 (EX1, EX2) are risk evaluations, not CFs. HDL falling in C1 (1.1 -> 0.8) is a notable oddity, not a role issue."
+ }
+]

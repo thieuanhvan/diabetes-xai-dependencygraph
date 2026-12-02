@@ -1,0 +1,395 @@
+[
+ {
+  "id": "S08",
+  "eligible": "yes",
+  "eligible_reason": "Generates 'what-if'/counterfactual simulations for a trained diabetes-onset prediction model on tabular health-survey data (MIDUS waves 2-3).",
+  "intended_use": "unclear",
+  "intended_use_quote": "these simulations should be interpreted as model-based sensitivity analyses and hypothesis-generation tools, rather than estimates of causal impact or decision-grade clinical recommendations.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "body weight / BMI",
+    "role": "lever",
+    "direction_if_stated": "decrease (10% weight reduction, BMI 29.6 to 26.6 in Case 1)"
+   },
+   {
+    "feature": "physical activity",
+    "role": "lever",
+    "direction_if_stated": "increase (+1 ordinal category)"
+   },
+   {
+    "feature": "smoking",
+    "role": "lever",
+    "direction_if_stated": "cessation"
+   },
+   {
+    "feature": "alcohol consumption",
+    "role": "lever",
+    "direction_if_stated": "decrease"
+   },
+   {
+    "feature": "anxiety/depression scores",
+    "role": "indicator",
+    "direction_if_stated": "decrease 20%"
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "Case 2: 57-year-old male; increased activity, smoking cessation, reduced alcohol and a 20% reduction in anxiety/depression scores lowered predicted risk from 57.6% to 36.0%.",
+  "restricts_features": "yes",
+  "restricts_quote": "Modifiable wave 2 covariates (weight/BMI, physical activity, smoking, alcohol consumption, anxiety, and depression) were perturbed",
+  "reports_actionability_metric": "no",
+  "note": "User-specified perturbation scenarios rather than optimisation-based counterfactuals, but the paper calls them counterfactual simulations. Intended use coded unclear: perturbations are framed as hypothetical interventions on modifiable factors and the paper claims 'actionable insights for prevention and management', yet it repeatedly disclaims individual intervention recommendations ('rather than personalized intervention recommendations'). Outcome targeting unclear: the only indicator-type change (anxiety/depression symptom scores, perturbed directly) appears together with lever changes in Case 2; these are psychosocial symptom scores, not diabetes-defining tests. An LLM critic removes a nonactionable proxy (prescription-medicine checklist), but no actionability metric is reported."
+ },
+ {
+  "id": "S13",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a LightGBM model predicting adverse outcomes after cardiac surgery from tabular perioperative EHR data.",
+  "intended_use": "advice",
+  "intended_use_quote": "In CE, the focus was on patients who experienced AOs postoperatively, exploring how to adjust their characteristics to avoid AOs under the model.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "BNP on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Urea on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Aortic cross-clamp time",
+    "role": "intervention",
+    "direction_if_stated": "shorter implied"
+   },
+   {
+    "feature": "CPB duration",
+    "role": "intervention",
+    "direction_if_stated": "shorter implied"
+   },
+   {
+    "feature": "EuroSCORE",
+    "role": "immutable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "HGB (preoperative)",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Operation duration",
+    "role": "intervention",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Creatinine on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "AST on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Lactate after CPB",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "BNP (preoperative)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Blood transfusion quantity",
+    "role": "intervention",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "AST (preoperative)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Erythrocyte",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "WBC on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "NYHA class",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "PLT on ICU admission",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "HCT",
+    "role": "treatable",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "Urea (preoperative)",
+    "role": "indicator",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "No individual counterfactual is printed; Table 4 ranks features by how DiCE changes them, with ICU-admission BNP ranked 1 and ICU-admission urea ranked 4 (text: 'regulating urea levels could help reduce the risk of AKI').",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Features printed only as an aggregate DiCE importance ranking (Table 4), not as factual/counterfactual pairs, so outcome targeting cannot be judged per counterfactual; the aggregate puts outcome-proximal markers (BNP, urea) at the top and the Discussion reads urea change as a lever. Intended use leans advice (abstract/methods: CE 'directly guide the practical adjustment of model decisions'; 'highlight potentially modifiable factors'), with causal caveats. EuroSCORE coded immutable (preoperative composite risk score) - ambiguous. Necessity/sufficiency metrics are attribution measures, not actionability. DiCE settings may be in the supplement (not available)."
+ },
+ {
+  "id": "S17",
+  "eligible": "yes",
+  "eligible_reason": "DiCE and NSGA-II multiobjective counterfactuals for a random-forest CKD classifier on tabular clinical data.",
+  "intended_use": "advice",
+  "intended_use_quote": "The results present clinicians with five alternatives (suggestions) resulting from minimal changes to the original features",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "SystolicBP",
+    "role": "treatable",
+    "direction_if_stated": "decrease (MoCE)"
+   },
+   {
+    "feature": "FastingBloodSugar",
+    "role": "treatable",
+    "direction_if_stated": "mixed"
+   },
+   {
+    "feature": "SerumCreatinine",
+    "role": "indicator",
+    "direction_if_stated": "decrease (3.604 to 0.78-2.17)"
+   },
+   {
+    "feature": "BUNLevels",
+    "role": "indicator",
+    "direction_if_stated": "decrease"
+   },
+   {
+    "feature": "GFR",
+    "role": "indicator",
+    "direction_if_stated": "increase (MoCE); decrease in DiCE5"
+   },
+   {
+    "feature": "ProteinInUrine",
+    "role": "indicator",
+    "direction_if_stated": "mixed"
+   },
+   {
+    "feature": "MuscleCramps",
+    "role": "indicator",
+    "direction_if_stated": "mostly decrease"
+   },
+   {
+    "feature": "Itching",
+    "role": "indicator",
+    "direction_if_stated": "mixed"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "DiCE1 (Table 4): only serum creatinine changes, 3.604 to 1.216 mg/dl, flipping the CKD prediction; all other features unchanged.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Text adds that clinicians 'can now prepare a treatment plan for the patient' from the counterfactuals. Fasting glucose coded treatable because the model predicts CKD, not diabetes. Optimisation is 'subject to feature bounds and domain constraints' but no immutable/features-to-vary list is stated. Reported metrics are validity, proximity, sparsity, confidence and diversity; nephrologist feedback on actionability is qualitative only."
+ },
+ {
+  "id": "S26",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactual recourse for a stacking-ensemble depression classifier on tabular student survey data.",
+  "intended_use": "advice",
+  "intended_use_quote": "The Diverse Counterfactual Explanations (DiCE) framework is a mechanism for delivering actionable insights and person-specific recommendations to a user.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Academic pressure (self-reported)",
+    "role": "indicator",
+    "direction_if_stated": "decrease (5 to 1)"
+   },
+   {
+    "feature": "CGPA",
+    "role": "indicator",
+    "direction_if_stated": "increase (about 7.1 to 9.2)"
+   },
+   {
+    "feature": "Study satisfaction",
+    "role": "indicator",
+    "direction_if_stated": "increase (1 to 2)"
+   },
+   {
+    "feature": "Work/study hours",
+    "role": "lever",
+    "direction_if_stated": "decrease"
+   },
+   {
+    "feature": "Financial stress index",
+    "role": "indicator",
+    "direction_if_stated": "decrease (5 to 4)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Fig. 4 MCA student: academic pressure 5 to 1, CGPA 7.1 to 9.2, study satisfaction 1 to 2, financial stress 5 to 4, plus fewer work/study hours.",
+  "restricts_features": "yes",
+  "restricts_quote": "certain demographic features (i.e., Age, City, Degree) were programmatically \"locked\" (i.e., fixed) during the optimization process",
+  "reports_actionability_metric": "yes",
+  "note": "Roles for self-reported psychosocial items are ambiguous: academic pressure, study satisfaction and financial stress are reports of state, not actions (coded indicator); CGPA is a performance measurement (coded indicator; could be argued immutable/outcome-like). The only lever changed (fewer work/study hours) would not plausibly produce a CGPA rise from 7.1 to 9.2, hence outcome_targeting yes. Discussion reports '92% recourse feasibility for high-risk students' (counted as actionability metric; definition not given). Limitations concede the results 'must be viewed as model-based explanations only'."
+ },
+ {
+  "id": "S31",
+  "eligible": "no",
+  "eligible_reason": "Counterfactuals are generated on wearable accelerometer physical-activity time series (time-series extrinsic regression of biological age); signal-only input, not tabular data.",
+  "intended_use": null,
+  "intended_use_quote": null,
+  "features_printed": null,
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": null,
+  "restricts_quote": null,
+  "reports_actionability_metric": null,
+  "note": "Excluded under 'imaging/signal/text only'. Would otherwise be advice: counterfactual activity series are turned into text recommendations (e.g., increase activity on Friday afternoon)."
+ },
+ {
+  "id": "S37",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for a gradient-boosting dengue classifier on tabular clinical laboratory data.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Diverse Counterfactual Explanations (DiCE) were applied to explain misclassifications.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "WBC Count",
+    "role": "indicator",
+    "direction_if_stated": "increase (2200 to 10,743.3 for index 397)"
+   },
+   {
+    "feature": "Platelet Count",
+    "role": "indicator",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Index 397 (misclassified): WBC count raised from 2200 to 10,743.3 changes class from DF to Non-DF.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals used only to analyse misclassified and correctly classified instances; no action claim. Outcome-targeting pattern present (diagnostic lab values changed) but in an inspection context. Step 4 roles recorded for completeness although intended_use is model_inspection."
+ },
+ {
+  "id": "S41",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for diabetes classifiers on tabular health-survey data (BRFSS-type indicators).",
+  "intended_use": "advice",
+  "intended_use_quote": "Designed and implemented counterfactual reasoning mechanisms to provide actionable, individualized recommendations by simulating preventive interventions at the feature level for high-risk patients.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "BMI",
+    "role": "lever",
+    "direction_if_stated": "increase (to 72.2) for 0 to 1; decrease (to 14.5) for 1 to 0"
+   },
+   {
+    "feature": "PhysHlth (days of poor physical health)",
+    "role": "indicator",
+    "direction_if_stated": "increase (14.3) for 0 to 1; decrease (30 to 26.6) for 1 to 0"
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "Fig. 15 third counterfactual: BMI reduced to 14.5 and PhysHlth reduced from 30 to 26.6, flipping diabetic to non-diabetic.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Text describes PhysHlth changes only alongside BMI changes, so no described counterfactual changes the indicator alone; but the conclusion treats 'improving physical health' as a modification ('reducing BMI or improving physical health'). Figures 14-15 not readable in the text file; other rows not described. Implausible BMI values (72.2, 14.5) not flagged as infeasible. Gender excluded from the model, but no counterfactual feature restriction is stated."
+ },
+ {
+  "id": "S48",
+  "eligible": "yes",
+  "eligible_reason": "DiCE counterfactuals for an FT-Transformer AMI mortality model on tabular EHR/registry data.",
+  "intended_use": "advice",
+  "intended_use_quote": "RIAS provides counterfactual explanations, which are hypothetical examples that offer guidance to clinicians on how to improve the predicted patient outcomes.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Beta-blocker (Bisoprolol) at discharge",
+    "role": "intervention",
+    "direction_if_stated": "prescribe 4.59 mg"
+   },
+   {
+    "feature": "Clopidogrel at discharge",
+    "role": "intervention",
+    "direction_if_stated": "absent to present"
+   }
+  ],
+  "outcome_targeting": "no",
+  "outcome_targeting_example": "Scenario 1: prescribing 4.59 mg Bisoprolol at discharge lowers predicted 12-month mortality from 95% to 38%.",
+  "restricts_features": "yes",
+  "restricts_quote": "the user must select which features to perturb that clinicians can influence such as treatment or medication, and set constraints for them",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals vary only discharge medications chosen by the clinician. Drug prescription coded intervention (drug choice); dose could be read as treatable."
+ },
+ {
+  "id": "S53",
+  "eligible": "yes",
+  "eligible_reason": "Counterfactuals (TC-SVDD-based, compared with DiCE) for a type 2 diabetes risk classifier on tabular primary-care EHR biomarkers.",
+  "intended_use": "advice",
+  "intended_use_quote": "personalized preventive recommendations to help patients lower their risk of developing T2DM by targeting individualized changes in biomarkers and modifiable risk factors.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "FBS (fasting blood sugar)",
+    "role": "indicator",
+    "direction_if_stated": "decrease (F1 6.2 to 4.5; F2 5.8 to 5)"
+   },
+   {
+    "feature": "BMI",
+    "role": "lever",
+    "direction_if_stated": "decrease (28.7 to 25; 44.1 to 40)"
+   },
+   {
+    "feature": "sBP",
+    "role": "treatable",
+    "direction_if_stated": "decrease"
+   },
+   {
+    "feature": "HDL",
+    "role": "treatable",
+    "direction_if_stated": "increase on average"
+   },
+   {
+    "feature": "LDL",
+    "role": "treatable",
+    "direction_if_stated": "near constant"
+   },
+   {
+    "feature": "TG",
+    "role": "treatable",
+    "direction_if_stated": "decrease"
+   },
+   {
+    "feature": "Total cholesterol",
+    "role": "treatable",
+    "direction_if_stated": "decrease (F1), increase (F2)"
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "C1 for F1 (63-year-old hypertensive woman): FBS 6.2 to 4.5 mmol/L, BMI 28.7 to 25, sBP 133 to 114, TG 1.5 to 0.4.",
+  "restricts_features": "yes",
+  "restricts_quote": "by varying only a subset of  controllable  features and constraining  non controllable  features such as age and sex",
+  "reports_actionability_metric": "yes",
+  "note": "FBS (indicator in a diabetes model) is a controllable target in every printed counterfactual and is reduced below the prediabetes threshold, but each printed counterfactual also lowers BMI (lever) and treatable factors; whether those could produce the FBS change is a judgement, hence unclear. Actionability is defined as the share of non-controllable features left unchanged. restricts_quote keeps the double spaces of the source file."
+ }
+]

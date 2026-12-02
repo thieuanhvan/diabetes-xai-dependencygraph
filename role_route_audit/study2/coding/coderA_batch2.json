@@ -1,0 +1,295 @@
+[
+ {
+  "id": "S05",
+  "eligible": "yes",
+  "eligible_reason": "Stacked ensemble on tabular UCI/Kaggle heart-disease data; DiCE counterfactuals generated for individual patients (Figures 17-18).",
+  "intended_use": "unclear",
+  "intended_use_quote": "This is useful both for auditability and for conversations around patient‐centred care.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "age",
+    "role": "immutable",
+    "direction_if_stated": "increase (Fig 17, low-to-high risk CF)"
+   },
+   {
+    "feature": "resting systolic blood pressure",
+    "role": "treatable",
+    "direction_if_stated": "increase in Fig 17; decrease in Fig 18"
+   },
+   {
+    "feature": "maximum heart rate",
+    "role": "indicator",
+    "direction_if_stated": "increase in Fig 17 CF iii; large decrease in Fig 18 CF#3"
+   },
+   {
+    "feature": "sex",
+    "role": "immutable",
+    "direction_if_stated": "1 to 0 in all three Fig 18 CFs"
+   },
+   {
+    "feature": "fasting blood sugar",
+    "role": "treatable",
+    "direction_if_stated": "decrease (Fig 18 CF#2)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Fig 18 CF#3 (high to low risk): sex changed 1 to 0 and maximum heart rate dropped from -0.23 to -3.95 SD, with BP essentially unchanged (0.32 to 0.32); every Fig 18 CF flips sex.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Paper mixes two readings: 'turn vague predictions into specific actions' and 'specific goals to discuss' (advice) versus 'helpful for checking and figuring out how models work' and 'utilize these findings for auditing purposes' (inspection); hence unclear. Authors themselves note sex/age changes are not actionable but did not constrain DiCE. Max heart rate coded indicator per protocol (exercise-test result for heart disease). Fasting blood sugar coded treatable (risk factor in a heart-disease model, not the outcome); ambiguous. Values are standardized (SD units)."
+ },
+ {
+  "id": "S11",
+  "eligible": "yes",
+  "eligible_reason": "Extra Trees diabetes risk model on tabular PIMA and Early Stage Diabetes datasets; DiCE counterfactuals shown in Table 4.",
+  "intended_use": "advice",
+  "intended_use_quote": "These counterfactual instances provide clinicians with interpretable recommendations regarding potential changes associated with lower diabetes risk.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "Age",
+    "role": "immutable",
+    "direction_if_stated": "values differ across CFs (2.788, 2.377, 2.055, normalized)"
+   },
+   {
+    "feature": "Age_BMI (engineered age x BMI interaction)",
+    "role": "lever",
+    "direction_if_stated": "values differ across CFs (1.157, 0.795, -0.718)"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 4: counterfactuals with Outcome 0 (non-diabetic) differ from each other in Age (2.788 / 2.377 / 2.055) and Age_BMI, with Glucose fixed at 0.698; age is immutable and no lever produces an age change.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Table 4 as extracted has no column headers and no original-instance row; it lists Glucose 0.698 (constant), Age and Age_BMI varying, Outcome 0 for three CFs. I read the varying Age values as changes versus the query instance, but the table is poorly labelled. Age_BMI is a composite of an immutable (age) and a lever (BMI); coded lever with this caveat. Text calls DiCE 'Actionable counterfactual recommendations' and says it 'suggests interventions'. No immutable list or features_to_vary reported."
+ },
+ {
+  "id": "S15",
+  "eligible": "yes",
+  "eligible_reason": "CatBoost classifier on tabular RCT data (HAM-D item scores) predicting SSRI vs SNRI arm; DiCE counterfactuals generated per patient.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "Counterfactual reasoning highlights which MDD symptoms the model uses to distinguish SSRI vs. SNRI trial assignments",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "V1-HAM-D12 (loss of appetite)",
+    "role": "indicator",
+    "direction_if_stated": "increase by 1"
+   },
+   {
+    "feature": "V1-HAM-D4 (HAM-D item 4, insomnia item)",
+    "role": "indicator",
+    "direction_if_stated": "increase by 2"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Fig 5: to flip predicted arm SSRI to SNRI, HAM-D12 raised by 1 and HAM-D4 raised by 2 with HAM-D10 held fixed; only symptom scores change.",
+  "restricts_features": "yes",
+  "restricts_quote": "with the V1-HAM-D10 (psychic anxiety) score manually set to remain unchanged",
+  "reports_actionability_metric": "no",
+  "note": "Predicted target is trial-arm assignment (drug class), not a health outcome; CFs change symptom severity to flip the predicted arm and are framed as probing 'model-learned associations', so model_inspection. Some wording leans to use ('intervention-oriented interpretation', 'practical decision-making support'), but no claim that patients/clinicians should change symptoms. Step 4/5 coded for completeness although the protocol gate applies to advice/unclear; outcome_targeting technically yes (indicators only). Expert consensus review of CF realism was qualitative, no metric. Only one CF example printed in text; Fig 6 shows aggregate feature-change frequencies."
+ },
+ {
+  "id": "S22",
+  "eligible": "yes",
+  "eligible_reason": "Gradient Boosting mortality-risk model on tabular clinical data of visceral leishmaniasis patients; DiCE counterfactuals for 200 patients.",
+  "intended_use": "advice",
+  "intended_use_quote": "oferecendo ao corpo me´dico diferentes caminhos terapeˆuticos alternativos para a reduc¸a˜o do risco cr´ıtico",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "direct-action clinical signs (vomitos, edema, dispneia, oliguria, ictericia-type signs, etc.)",
+    "role": "indicator",
+    "direction_if_stated": "presence to absence (implied)"
+   },
+   {
+    "feature": "cenoclise (fluid therapy)",
+    "role": "intervention",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "ast",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "alt",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "leuco (leukocytes)",
+    "role": "indicator",
+    "direction_if_stated": null
+   },
+   {
+    "feature": "plaque (platelets)",
+    "role": "indicator",
+    "direction_if_stated": null
+   }
+  ],
+  "outcome_targeting": "unclear",
+  "outcome_targeting_example": "Aggregate only: 30.84% of recommended changes for high-risk patients fall on laboratory biomarkers (ast, alt, leuco, plaque) and the indirect-variable violation rate is 61.65%; no single CF is printed in the text.",
+  "restricts_features": "yes",
+  "restricts_quote": "O conjunto de caracter´ısticas estritamente imuta´veis (I = {Idadedias, relato aids, irc, peso, estatura}) foi mapeado como no´s de causa raiz fixos.",
+  "reports_actionability_metric": "yes",
+  "note": "Paper in Portuguese. Counterfactuals are framed as 'caminhos terapeuticos' and 'condutas' for the medical team, so advice. Features changed are reported only as groups and percentages in text; the patient-3516 case is in Figure 4 whose labels are not in the text file, so the feature list is the paper's mutable-variable sets plus named labs said to be altered. Symptom variables are relabelled by the authors as 'acoes diretas' (bedside actions), but by protocol they are indicators (symptom presence). Whether any individual CF changes only biomarkers/symptoms without cenoclise cannot be verified, hence unclear (likely yes given 61.65% violation of indirect variables). Metrics reported: collective validity 83.33%, sparsity 12.03, 'Conformidade (Violacao de Variaveis de Acao Indireta)' 61.65%, plus asymmetric cost weights and permitted ranges."
+ },
+ {
+  "id": "S29",
+  "eligible": "no",
+  "eligible_reason": "Causal-effect estimation only: structural causal model / causal Bayesian network computing ACE, probability of necessity and sufficiency of ovarian suppression for CVD; no counterfactual explanations of a prediction model.",
+  "intended_use": null,
+  "intended_use_quote": null,
+  "features_printed": null,
+  "changed_features": [],
+  "outcome_targeting": null,
+  "outcome_targeting_example": null,
+  "restricts_features": null,
+  "restricts_quote": null,
+  "reports_actionability_metric": null,
+  "note": "'Counterfactual' here is Pearl's third rung (PN/PS), i.e., population causal quantities, which the protocol excludes."
+ },
+ {
+  "id": "S34",
+  "eligible": "yes",
+  "eligible_reason": "Random Forest gallstone classifier on tabular UCI clinical/lab data; DiCE counterfactuals in Tables 11-13.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "DiCE has further illustrated the model’s behavior by highlighting corrective counterfactuals for misclassified instances.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "CRP",
+    "role": "indicator",
+    "direction_if_stated": "increase (Table 11), decrease (Table 13)"
+   },
+   {
+    "feature": "Vitamin D",
+    "role": "indicator",
+    "direction_if_stated": "increase/decrease"
+   },
+   {
+    "feature": "AAST",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 13 (index 208): CRP lowered from 13.9 to 0.1 flips gallstone-positive to negative, nothing else changed.",
+  "restricts_features": "unclear",
+  "restricts_quote": "we have conducted a DiCE analysis focused specifically on these features.",
+  "reports_actionability_metric": "no",
+  "note": "Counterfactuals are used to explain misclassifications and 'correct' wrong predictions; the wording 'actionable insights' and 'actionable feature-level interventions to correct misclassifications' refers to correcting the model output, not patient actions, so model_inspection. Step 4/5 coded for completeness; all changed features are laboratory values (coded indicator; Vitamin D and AAST could be argued otherwise). Tables show only CRP, Vitamin D, AAST, suggesting features_to_vary limited to these three, but this is not stated explicitly, hence restricts unclear."
+ },
+ {
+  "id": "S39",
+  "eligible": "yes",
+  "eligible_reason": "Rotation Forest breast-cancer classifier on tabular Coimbra blood-analysis data; DiCE counterfactuals in Tables 8-10.",
+  "intended_use": "model_inspection",
+  "intended_use_quote": "We analyze misclassified and correctly classified data using Diverse Counterfactual Explanations (DiCE) to provide interpretability and insights into the model’s decisions.",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "BMI",
+    "role": "lever",
+    "direction_if_stated": "increase or decrease"
+   },
+   {
+    "feature": "Glucose",
+    "role": "indicator",
+    "direction_if_stated": "increase or decrease"
+   },
+   {
+    "feature": "HOMA",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   },
+   {
+    "feature": "Adiponectin",
+    "role": "indicator",
+    "direction_if_stated": "increase"
+   },
+   {
+    "feature": "Resistin",
+    "role": "indicator",
+    "direction_if_stated": "increase or decrease"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 8, index 100 CF1: HOMA 0.65 to 14.98 and Resistin 18.36 to 49.78 flip Non-BC to BC, with no lever changed.",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "DiCE used to analyse misclassified and correctly classified instances and to find influential features; no recommendation language for patients. Step 4/5 coded for completeness. Age never changes in printed CFs but no restriction is stated. Glucose coded indicator (metabolic lab marker; not the outcome itself, could be argued treatable). Several CFs move features in implausible directions (e.g., BMI 38.58 to 68)."
+ },
+ {
+  "id": "S43",
+  "eligible": "yes",
+  "eligible_reason": "Random forest (MySurgeryRisk) on EHR tabular data predicting postoperative complications; counterfactual explanations shown for example patients (Fig 3, eFig 4).",
+  "intended_use": "advice",
+  "intended_use_quote": "Counterfactual explanations provide solutions to achieve a different outcome. For patients identified as high risk, counterfactual explanations may suggest specific changes in health behaviors, treatment",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "preoperative hemoglobin",
+    "role": "treatable",
+    "direction_if_stated": "abnormal to normal"
+   },
+   {
+    "feature": "preoperative serum calcium",
+    "role": "treatable",
+    "direction_if_stated": "abnormal to normal"
+   },
+   {
+    "feature": "preoperative serum potassium",
+    "role": "treatable",
+    "direction_if_stated": "abnormal to normal"
+   },
+   {
+    "feature": "preoperative white blood cell count",
+    "role": "indicator",
+    "direction_if_stated": "abnormal to normal"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Fig 3 (high risk of prolonged mechanical ventilation): abnormal hemoglobin, calcium, potassium and white blood cell count returned to normal, risk 74% to 49%; WBC normalisation has no treatable/intervention feature that would produce it.",
+  "restricts_features": "yes",
+  "restricts_quote": "We restricted the variation on preoperative laboratory features only and limited their variation within a specified range",
+  "reports_actionability_metric": "no",
+  "note": "Discussion presents CFs as suggestions of changes in health behaviors, treatment plans, environmental factors; so advice. All CFs are restricted to laboratory values within 1st-99th percentile. Roles are debatable: electrolytes and hemoglobin coded treatable (correctable by clinician), WBC coded indicator (marker of infection/inflammation). If all labs were coded indicator, outcome_targeting stays yes; if WBC were treatable, it would be no. Figure content not readable in text file; features taken from the Results text. Separate 'what if' interface (BMI, diabetes, hypertension) is user-driven, not DiCE output, and not coded."
+ },
+ {
+  "id": "S50",
+  "eligible": "yes",
+  "eligible_reason": "Stacked ensemble MODS early-warning model on MIMIC-III/IV tabular ICU data; DiCE counterfactual for patient B (Table 5).",
+  "intended_use": "advice",
+  "intended_use_quote": "we used the DiCE algorithm to automatically recommend counterfactuals for the doctors to select",
+  "features_printed": "yes",
+  "changed_features": [
+   {
+    "feature": "currentMinGcs (current minimum Glasgow Coma Scale)",
+    "role": "indicator",
+    "direction_if_stated": "8 to 15"
+   },
+   {
+    "feature": "gcs24HoursMods (MODS neurological sub-score, past 24 h)",
+    "role": "indicator",
+    "direction_if_stated": "3 to 2"
+   },
+   {
+    "feature": "respiratory24HoursMods (MODS respiratory sub-score, past 24 h)",
+    "role": "indicator",
+    "direction_if_stated": "2 to 1"
+   }
+  ],
+  "outcome_targeting": "yes",
+  "outcome_targeting_example": "Table 5: GCS raised 8 to 15, MODS GCS sub-score 3 to 2, respiratory sub-score 2 to 1; predicted MODS probability 0.97 to 0.11. These are organ-dysfunction scores that define MODS; no intervention feature changes (authors say 'verbal arousal, physical stimulation, and medication' and ventilator use would achieve it).",
+  "restricts_features": "no",
+  "restricts_quote": null,
+  "reports_actionability_metric": "no",
+  "note": "Abstract: DiCE used 'to automatically recommend interventions'. Outcome label is MODS defined from organ sub-scores; the CF changes those sub-scores directly (outcome targeting). The paper proposes post-hoc rule screening of CFs (e.g., currentMinGcs <= 6) to handle feature dependence but does not state an immutable list or features_to_vary; coded no. Table 5 original values (currentMinGcs 8, gcs24HoursMods 3) conflict with the patient-B prose (gcs24HoursMods = 8, currentMinGcs = 3); values listed as in Table 5."
+ }
+]

@@ -1,0 +1,148 @@
+{
+ "sensitivity": {
+  "random": {
+   "n_valid": 808,
+   "graph, lever sources (reported)": [
+    145,
+    17.9455
+   ],
+   "+ BMI to MentHlth": [
+    115,
+    14.2327
+   ],
+   "treatable sources count": [
+    103,
+    12.7475
+   ],
+   "treatable sources + BMI to MentHlth": [
+    73,
+    9.0347
+   ]
+  },
+  "genetic": {
+   "n_valid": 957,
+   "graph, lever sources (reported)": [
+    144,
+    15.047
+   ],
+   "+ BMI to MentHlth": [
+    22,
+    2.2989
+   ],
+   "treatable sources count": [
+    131,
+    13.6886
+   ],
+   "treatable sources + BMI to MentHlth": [
+    9,
+    0.9404
+   ]
+  }
+ },
+ "nulls": {
+  "random": {
+   "observed_indicator_share": 22.3026,
+   "observed_fully_unactionable": 111,
+   "uniform, 17 declared mutable": {
+    "indicator_share": [
+     23.5299,
+     21.5132,
+     25.5921
+    ],
+    "fully_unactionable": [
+     193.62,
+     170,
+     216
+    ]
+   },
+   "reliance, 17 declared mutable": {
+    "indicator_share": [
+     32.4405,
+     30.2632,
+     34.5411
+    ],
+    "fully_unactionable": [
+     207.08,
+     182,
+     230
+    ]
+   },
+   "uniform, 16 actually varied": {
+    "indicator_share": [
+     18.7216,
+     16.9079,
+     20.5921
+    ],
+    "fully_unactionable": [
+     152.12,
+     130,
+     175
+    ]
+   },
+   "reliance, 16 actually varied": {
+    "indicator_share": [
+     28.7329,
+     26.7763,
+     30.7237
+    ],
+    "fully_unactionable": [
+     174.76,
+     152,
+     198
+    ]
+   }
+  },
+  "genetic": {
+   "observed_indicator_share": 25.232,
+   "observed_fully_unactionable": 1,
+   "uniform, 17 declared mutable": {
+    "indicator_share": [
+     23.531,
+     22.1627,
+     24.9474
+    ],
+    "fully_unactionable": [
+     93.42,
+     77,
+     111
+    ]
+   },
+   "reliance, 17 declared mutable": {
+    "indicator_share": [
+     31.8077,
+     30.4416,
+     33.1549
+    ],
+    "fully_unactionable": [
+     55.21,
+     41,
+     69
+    ]
+   },
+   "uniform, 16 actually varied": {
+    "indicator_share": [
+     18.7253,
+     17.3804,
+     20.0937
+    ],
+    "fully_unactionable": [
+     70.01,
+     55,
+     85
+    ]
+   },
+   "reliance, 16 actually varied": {
+    "indicator_share": [
+     27.371,
+     26.0885,
+     28.6947
+    ],
+    "fully_unactionable": [
+     40.15,
+     29,
+     52
+    ]
+   }
+  }
+ }
+}

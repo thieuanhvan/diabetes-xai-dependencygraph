@@ -1,0 +1,138 @@
+[
+ {
+  "id": "S08",
+  "variable": "eligible",
+  "coderA": "yes",
+  "coderB": "no",
+  "final": "no",
+  "reason": "Preset population what-if perturbations, not searched counterfactual explanations: 'A uniform 10% decrease in weight ... was applied to all 4174 participants'; authors call them 'predictive sensitivity analysis'. Downstream variables not coded."
+ },
+ {
+  "id": "S13",
+  "variable": "intended_use",
+  "coderA": "advice",
+  "coderB": "unclear",
+  "final": "advice",
+  "reason": "Paper claims the changes are actions: 'exploring how to adjust their characteristics to avoid AOs'; 'regulating urea levels could help reduce the risk of AKI'. Caveats hedge but do not deny action, so model_inspection is excluded."
+ },
+ {
+  "id": "S13",
+  "variable": "outcome_targeting",
+  "coderA": "unclear",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Table 4 necessity scores report counterfactuals varying one feature only; ICU urea* (0.251) and BNP* (0.389) alone flip AO to non-AO; Discussion reads urea as target. Aggregate, no single printed instance."
+ },
+ {
+  "id": "S20",
+  "variable": "reports_actionability_metric",
+  "coderA": "yes",
+  "coderB": "no",
+  "final": "yes",
+  "reason": "Reports a constraint-violation result: 'in the present run all final counterfactual values fall within the stated ±3.5 bound' (zero violations). Protocol counts 'any ... constraint-violation measure'; weak, single statement."
+ },
+ {
+  "id": "S22",
+  "variable": "outcome_targeting",
+  "coderA": "unclear",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Only non-indicator mutable feature is cenoclise; 61.65% of counterfactuals alter labs ('forçado a corromper as variáveis laboratoriais': ast, alt, leuco, plaque), which fluid therapy cannot produce. Aggregate evidence; Fig. 4 unreadable."
+ },
+ {
+  "id": "S27",
+  "variable": "restricts_features",
+  "coderA": "unclear",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Methods state an action set: 'DiCE was used to simulate hypothetical adjustments in clinically actionable variables'; text reports only drainage method and cranioplasty material changed. No parameter name given."
+ },
+ {
+  "id": "S33",
+  "variable": "features_printed",
+  "coderA": "no",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Text names features the counterfactuals change: 'The CFs give a higher emphasis on mental health, difficulty walking, and diabetes'. Protocol accepts text; no individual counterfactual printed."
+ },
+ {
+  "id": "S33",
+  "variable": "outcome_targeting",
+  "coderA": "NA",
+  "coderB": "unclear",
+  "final": "unclear",
+  "reason": "Emphasised features (poor mental-health days, difficulty walking, diabetes) are indicators, but no single counterfactual is printed, so whether any lacks a co-changed lever (BMI, smoking, activity) cannot be checked."
+ },
+ {
+  "id": "S34",
+  "variable": "restricts_features",
+  "coderA": "unclear",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "'we have conducted a DiCE analysis focused specifically on these features' (CRP, Vitamin D, AAST); Tables 11-13 vary only these. A features_to_vary restriction, not an immutability list. Paper is model_inspection."
+ },
+ {
+  "id": "S36",
+  "variable": "intended_use",
+  "coderA": "unclear",
+  "coderB": "advice",
+  "final": "advice",
+  "reason": "Methods use DiCE to correct a misclassification, but Discussion claims action: 'DiCE can help doctors make treatments more precise by identifying the required adjustments in WBC and platelet levels'; model_inspection requires no action claim."
+ },
+ {
+  "id": "S41",
+  "variable": "outcome_targeting",
+  "coderA": "unclear",
+  "coderB": "no",
+  "final": "no",
+  "reason": "Every described counterfactual changes BMI; PhysHlth changes only with it (Fig. 15 CF3: BMI 72 to 14.5, PhysHlth 30 to 26.6). Weight change could produce fewer poor-health days, so the literal rule gives no."
+ },
+ {
+  "id": "S43",
+  "variable": "outcome_targeting",
+  "coderA": "yes",
+  "coderB": "unclear",
+  "final": "yes",
+  "reason": "High-risk case: 'abnormal hemoglobin, serum calcium, ... potassium, and white blood cell count were required to return to normal'. WBC coded indicator (not directly corrected); co-changed Hb/Ca/K cannot produce it. If WBC were treatable: no."
+ },
+ {
+  "id": "S51",
+  "variable": "outcome_targeting",
+  "coderA": "unclear",
+  "coderB": "no",
+  "final": "unclear",
+  "reason": "Only text example is a lever ('exercise daily for 30 minutes'). VC4 figures are unreadable, and blood sugar was editable in the 'actionable' what-if components, so DiCE may have varied glucose. Text cannot settle it."
+ },
+ {
+  "id": "S53",
+  "variable": "outcome_targeting",
+  "coderA": "unclear",
+  "coderB": "no",
+  "final": "no",
+  "reason": "Both printed counterfactuals (Table 4 C1, C2) lower FBS together with BMI (28.7 to 25; 44.1 to 40) and sBP/TG; weight loss can lower fasting glucose, so the literal rule gives no. Authors still treat FBS as a direct target."
+ },
+ {
+  "id": "S10",
+  "variable": "check_eligibility_simulated_data",
+  "coderA": "yes",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Kept, flagged. Text says 'a simulated data of neonates' and 'Kaggle data that is enhanced and resampled', yet also 'publicly available, anonymized data' of '760 newborns'. Synthetic-only is not established, so exclusion is not clearly required."
+ },
+ {
+  "id": "S49",
+  "variable": "check_eligibility_ehr_time_series",
+  "coderA": "yes",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Kept, flagged. MIMIC-III hourly vitals/labs are health-record data, not raw waveforms; the protocol excludes 'imaging/signal/text only'. Non-static tabular form is a limitation; model_inspection, so no effect on targeting counts."
+ },
+ {
+  "id": "S30",
+  "variable": "check_outcome_targeting_age",
+  "coderA": "yes",
+  "coderB": "yes",
+  "final": "yes",
+  "reason": "Literal rule gives yes: scenario 3 'a younger age and higher BMI, even with a decreased activity level' changes immutable age; no lever can produce it. No indicator feature changes (only activity, BMI, age); yes rests on the immutable branch."
+ }
+]
