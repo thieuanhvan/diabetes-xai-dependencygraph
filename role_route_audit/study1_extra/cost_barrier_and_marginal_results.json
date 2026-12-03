@@ -1,0 +1,42 @@
+{
+ "random": {
+  "n_valid": 808,
+  "lever": {
+   "unsup": 145,
+   "fully": 57,
+   "role_only": 110
+  },
+  "cost_as_immutable": {
+   "unsup": 145,
+   "fully": 58,
+   "role_only": 111
+  },
+  "cfs_changing_cost": 5,
+  "marginal_baseline": {
+   "observed": 0.17945544554455445,
+   "mean": 0.21475618811881186,
+   "q025": 0.18688118811881188,
+   "q975": 0.24260519801980193
+  }
+ },
+ "genetic": {
+  "n_valid": 957,
+  "lever": {
+   "unsup": 144,
+   "fully": 1,
+   "role_only": 16
+  },
+  "cost_as_immutable": {
+   "unsup": 144,
+   "fully": 2,
+   "role_only": 17
+  },
+  "cfs_changing_cost": 39,
+  "marginal_baseline": {
+   "observed": 0.15047021943573669,
+   "mean": 0.2957492163009405,
+   "q025": 0.26750261233019856,
+   "q975": 0.32601880877742945
+  }
+ }
+}

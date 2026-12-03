@@ -27,6 +27,7 @@ Route-constrained regeneration (Section IV-E) is `run_route_enforce.py` at the r
 | `study1_extra/audit_by_label.py`, `query_labels.csv` | Audit split by the queries' survey label (Section IV-A) |
 | `study1_extra/sensitivity_extra.py` | Cap on the size of the weight change and diagnoses as indicators (Section IV-D) |
 | `study1_extra/unsupported_baseline.py`, output `unsupported_baseline_results.json` | Chance baseline for the unsupported share, uniform and reliance-weighted draws (Section IV-D) |
+| `study1_extra/cost_barrier_and_marginal.py`, output `cost_barrier_and_marginal_results.json` | Cost barrier to care recoded as an access factor; chance baseline that keeps each generator's feature-change frequencies (Sections IV-D, VI) |
 | `study1_extra/ci_study1.py` | 95% CIs for the Study 1 unsupported shares, bootstrap over people (Table IV) |
 
 ## Section IV-F: two diagnostic datasets
