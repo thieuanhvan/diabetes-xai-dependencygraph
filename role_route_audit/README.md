@@ -26,6 +26,7 @@ Route-constrained regeneration (Section IV-E) is `run_route_enforce.py` at the r
 | `study1_extra/validity_by_change_type.py` | Validity of counterfactuals that move an indicator but no lever versus those that move a lever (Section VI) |
 | `study1_extra/audit_by_label.py`, `query_labels.csv` | Audit split by the queries' survey label (Section IV-A) |
 | `study1_extra/sensitivity_extra.py` | Cap on the size of the weight change and diagnoses as indicators (Section IV-D) |
+| `study1_extra/ci_study1.py` | 95% CIs for the Study 1 unsupported shares, bootstrap over people (Table IV) |
 
 ## Section IV-F: two diagnostic datasets
 
@@ -35,6 +36,7 @@ Route-constrained regeneration (Section IV-E) is `run_route_enforce.py` at the r
 | `external_data/route_edges_heart_ckd_20261203.md`, `.json` | Roles and guideline-sourced edges for both datasets, with grades, sources and quotations |
 | `multi/run_multi.py` | Trains XGBoost and generates counterfactuals with DiCE random, DiCE genetic and a nearest-instance generator: `python run_multi.py <heart\|ckd> <declared\|indicators_locked> <seed> [genetic_timeout_s]` |
 | `multi/analyze_multi.py`, output `multi_results.json` | Audit, random-selection baseline, role sensitivity, patient-clustered bootstrap and the exhaustive existence check over treatable features (Table VI) |
+| `multi/existence_extra.py`, output `existence_extra_results.json` | Existence check restricted to decreases, and the indicator share among random-search counterfactuals for queries that can flip (Section IV-F) |
 | `multi/out/` | Raw counterfactuals (one row per change and one per counterfactual) and run metadata |
 
 Table VI uses only the declared runs (seeds 42, 123, 2024, 7, 31337) and the existence check. The `indicators_locked` runs are descriptive; DiCE genetic search was given a 60 s limit per person there, and the timed-out people are listed in the metadata. These runs lock the features coded as indicators in `multi/roles_multi.json`, which codes the kidney diagnoses as treatable; the audit in `analyze_multi.py` codes them as indicators (Section IV-F).

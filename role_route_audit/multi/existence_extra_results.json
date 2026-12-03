@@ -1,0 +1,18 @@
+{
+ "heart": {
+  "n_query": 209,
+  "no_flip_any": 134,
+  "no_flip_decrease_only": 153,
+  "queries_with_flip": 75,
+  "random_cf_on_flip_queries": 375,
+  "share_moving_indicator": 0.8293333333333334
+ },
+ "ckd": {
+  "n_query": 378,
+  "no_flip_any": 376,
+  "no_flip_decrease_only": 376,
+  "queries_with_flip": 2,
+  "random_cf_on_flip_queries": 10,
+  "share_moving_indicator": 0.6
+ }
+}
