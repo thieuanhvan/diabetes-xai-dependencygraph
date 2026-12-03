@@ -152,3 +152,7 @@ These are effects the guideline recognises but as harms to monitor, not as ways 
 - KDIGO 2017 CKD-MBD and KDIGO hyperkalaemia material were not read (no feature in the dataset maps to them except `pot`).
 - Whether the UCI CKD label was derived from `sc`/`al` cannot be checked from the dataset documentation available here.
 - The sodium and MRA statements were read but not used as edges (not features).
+
+## Change log
+
+- 2026-12-03 (after round-6 review): edge ane → pcv removed. Its only support was a trial description in the superseded KDIGO 2012 anaemia guideline; the 2026 guideline gives no recommendation on packed cell volume. Kept in the JSON under `removed_edges`.
