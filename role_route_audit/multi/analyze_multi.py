@@ -1,8 +1,12 @@
 """Audit the counterfactuals from run_multi.py (03/12/2026, revised after round-6 review).
 
 Roles and edges: external_data/route_edges_heart_ckd_20261203.json (guideline-sourced;
-heart has no edge, CKD has six, all from treatable sources). Neither dataset has a lever,
-so routes can only come from treatable features.
+heart has no edge into an indicator, CKD five, all from treatable sources). Neither dataset has a
+lever, so routes can only come from treatable features.
+Main reading (revised after round-7 review): a route source must move in the treatment direction
+(decrease); diagnoses (hypertension, diabetes, anaemia) are coded as indicators, because treatment
+does not remove a diagnosis and Study 2 counts switching a diagnosis off as indicator targeting.
+Sensitivity reading: diagnoses as treatable sources, any direction (the edges as listed).
 
 Per dataset x generator (declared action set, five seeds):
   - every change written by run_multi.py counts (|delta| > 1e-6; no other filter);
@@ -11,9 +15,7 @@ Per dataset x generator (declared action set, five seeds):
     is one cluster);
   - random-selection baseline: each counterfactual keeps its number of changed features,
     which are redrawn uniformly from the features allowed to vary (200 draws);
-  - role sensitivity: heart ca and thal as immutable (anatomy, scar); kidney diagnoses
-    (hypertension, diabetes, anaemia) as indicators, so only blood pressure and glucose
-    can be route sources and the anaemia edges drop;
+  - sensitivity: kidney diagnoses as treatable route sources, direction ignored;
   - counterfactuals that change a role-immutable feature, outcome-defining share, people
     with no counterfactual.
 Existence check (indicators locked): for every query, an exhaustive grid over the observed
@@ -30,22 +32,21 @@ G = json.load(open(H.parent / "external_data/route_edges_heart_ckd_20261203.json
 SEEDS = [42, 123, 2024, 7, 31337]
 sys.path.insert(0, str(H))
 from run_multi import load
-OUTCOME_DEF = {"ckd": {"sc", "al"}, "heart": set()}
+OUTCOME_DEF = {"ckd": {"sc", "al"}, "heart": {"ca"}}   # heart label is angiographic; ca = vessels seen on fluoroscopy
 
 def roles_for(ds, variant):
     r = {f: ("indicator" if v.startswith("indicator") else v) for f, v in G[ds]["roles"].items()}
     edges = {(e["u"], e["v"]) for e in G[ds]["edges"]}
-    if variant == "sens":
-        if ds == "heart":
-            r["ca"] = r["thal"] = "immutable"
-        else:
-            for f in ("htn", "dm", "ane"): r[f] = "indicator"
-            edges = {(u, v) for u, v in edges if r[u] == "treatable"}
-    return r, edges
+    directional = variant == "main"
+    if variant == "main" and ds == "ckd":
+        for f in ("htn", "dm", "ane"): r[f] = "indicator"
+        edges = {(u, v) for u, v in edges if r[u] == "treatable"}
+    return r, edges, directional
 
-def unsup_of(s, r, edges):
+def unsup_of(s, r, edges, delta=None):
+    """s: changed features; delta: feature -> change, used when sources must decrease."""
     ind = {f for f in s if r[f] == "indicator"}
-    src = {f for f in s if r[f] in ("lever", "treatable")}
+    src = {f for f in s if r[f] in ("lever", "treatable") and (delta is None or delta[f] < 0)}
     return any(not any((u, v) in edges for u in src) for v in ind), bool(ind) and not src
 
 _Q = {}
@@ -71,12 +72,16 @@ def audit(ds, seed, gen, rng):
     rec = list(q.index)
     vary = list(meta["vary"])
     S = c.groupby(["query_i", "cf_k"]).feature.apply(set).to_dict()
-    R0, E0 = roles_for(ds, "main"); R1, E1 = roles_for(ds, "sens")
+    DL = {k: dict(zip(g.feature, g.delta)) for k, g in c.groupby(["query_i", "cf_k"])}
+    R0, E0, _ = roles_for(ds, "main"); R1, E1, _ = roles_for(ds, "sens")
     rows = []
     for _, x in ix.iterrows():
         s = S.get((x.query_i, x.cf_k), set())
-        u0, f0 = unsup_of(s, R0, E0); u1, _ = unsup_of(s, R1, E1)
+        dl = DL.get((x.query_i, x.cf_k), {})
+        u0, f0 = unsup_of(s, R0, E0, dl); u1, _ = unsup_of(s, R1, E1)
         n = len(s)
+        # random-selection baseline: n features drawn uniformly from those free to vary, each moved
+        # in the treatment direction (most favourable to finding a route), 200 draws
         ch = np.mean([unsup_of(set(rng.choice(vary, n, replace=False)), R0, E0)[0] for _ in range(200)]) if n else 0.0
         rows.append(dict(rec=f"{ds}_{rec[x.query_i]}", seed=seed, valid=x.valid, n=n, unsup=u0, unsup_sens=u1, fully=f0,
                          chance=ch, outdef=bool(s & OUTCOME_DEF[ds]), immut=any(R0[f] == "immutable" for f in s),
@@ -93,8 +98,8 @@ def cluster_boot(v, col, B=2000, seed=0):
 def grid_exists(ds, seed):
     """People for whom no combination of treatable-feature values (observed values) flips the prediction."""
     q, m, d, feats = queries(ds, seed)
-    R, _ = roles_for(ds, "main")
-    tf = [f for f in feats if R[f] == "treatable"]
+    R, _, _ = roles_for(ds, "main")
+    tf = [f for f in feats if R[f] == "treatable"]   # all other features, including role-immutable ones, held at the person's values
     vals = [np.sort(d[f].unique()) for f in tf]
     grid = pd.DataFrame(list(itertools.product(*vals)), columns=tf)
     none = 0
