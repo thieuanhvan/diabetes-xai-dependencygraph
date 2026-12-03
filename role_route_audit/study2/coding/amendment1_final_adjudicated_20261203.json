@@ -1,0 +1,187 @@
+[
+ {
+  "id": "S03",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S05",
+  "intended_use": "unclear",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S07",
+  "intended_use": "advice",
+  "ot_round1": "no",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S10",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "no",
+  "ot_immutable": "yes",
+  "summary_only": "no",
+  "adjudicated": "2026-12-03"
+ },
+ {
+  "id": "S11",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "no",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S13",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "unclear",
+  "ot_immutable": "no",
+  "summary_only": "yes"
+ },
+ {
+  "id": "S17",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S20",
+  "intended_use": "unclear",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S22",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "unclear",
+  "ot_immutable": "no",
+  "summary_only": "yes"
+ },
+ {
+  "id": "S25",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S26",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S27",
+  "intended_use": "advice",
+  "ot_round1": "no",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S30",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "no",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S33",
+  "intended_use": "advice",
+  "ot_round1": "unclear",
+  "ot_indicator": "unclear",
+  "ot_immutable": "no",
+  "summary_only": "yes"
+ },
+ {
+  "id": "S36",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S40",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S41",
+  "intended_use": "advice",
+  "ot_round1": "no",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S42",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "yes",
+  "summary_only": "no"
+ },
+ {
+  "id": "S43",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S48",
+  "intended_use": "advice",
+  "ot_round1": "no",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S50",
+  "intended_use": "advice",
+  "ot_round1": "yes",
+  "ot_indicator": "yes",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S51",
+  "intended_use": "advice",
+  "ot_round1": "unclear",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ },
+ {
+  "id": "S53",
+  "intended_use": "advice",
+  "ot_round1": "no",
+  "ot_indicator": "no",
+  "ot_immutable": "no",
+  "summary_only": "no"
+ }
+]

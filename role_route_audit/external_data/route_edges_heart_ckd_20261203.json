@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "built": "2026-12-03",
+    "doc": "route_edges_heart_ckd_20261203.md",
+    "edge_rule": "u -> v: guideline recognises treating u as a way to change indicator v",
+    "sources": {
+      "CCD2023": "https://doi.org/10.1161/CIR.0000000000001168 (read via open PDF copy; ahajournals/jacc returned 403)",
+      "PP2019": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7734661/ (partial)",
+      "KDIGO-CKD2024": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+      "KDIGO-BP2021": "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2021-BP-GL.pdf",
+      "KDIGO-DM2022": "https://kdigo.org/wp-content/uploads/2022/10/KDIGO-2022-Clinical-Practice-Guideline-for-Diabetes-Management-in-CKD.pdf",
+      "KDIGO-AN2026": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
+      "KDIGO-AN2012": "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-Anemia-Guideline-English.pdf"
+    }
+  },
+  "heart": {
+    "roles": {
+      "age": "immutable",
+      "sex": "immutable",
+      "trestbps": "treatable",
+      "chol": "treatable",
+      "fbs": "treatable",
+      "cp": "indicator",
+      "restecg": "indicator",
+      "thalach": "indicator",
+      "exang": "indicator",
+      "oldpeak": "indicator",
+      "slope": "indicator",
+      "ca": "indicator",
+      "thal": "indicator"
+    },
+    "role_notes": {
+      "ca": "suggest fixed within counterfactual horizon (anatomy; no guideline route)",
+      "thal": "value 6 (fixed defect) is history-like (scar)",
+      "chol": "proxy: guideline targets LDL-C, feature is total cholesterol"
+    },
+    "edges": [],
+    "borderline": [
+      {
+        "u": "trestbps",
+        "v": ["cp", "exang", "oldpeak"],
+        "grade": "COR 1, LOE B-R",
+        "source": "CCD2023 4.2.7 Rec 3 (e42); supportive text 3 (e43)",
+        "mechanism": "drug class (beta blocker as first-line antihypertensive with angina); not BP lowering",
+        "quote": "given their ability to reduce angina, improve angina-free exercise tolerance, reduce exertion-related myocardial ischemia",
+        "excluded_because": "antianginal drug effect, drug not a feature"
+      }
+    ]
+  },
+  "ckd": {
+    "roles": {
+      "age": "immutable",
+      "cad": "immutable",
+      "bp": "treatable",
+      "htn": "treatable",
+      "dm": "treatable",
+      "bgr": "treatable",
+      "ane": "treatable",
+      "sg": "indicator",
+      "al": "indicator_outcome_defining",
+      "su": "indicator",
+      "rbc": "indicator_definition_linked",
+      "pc": "indicator",
+      "pcc": "indicator",
+      "ba": "indicator",
+      "bu": "indicator_outcome_proximal",
+      "sc": "indicator_outcome_defining",
+      "sod": "indicator",
+      "pot": "indicator",
+      "hemo": "indicator",
+      "pcv": "indicator",
+      "wbcc": "indicator",
+      "rbcc": "indicator",
+      "appet": "indicator",
+      "pe": "indicator"
+    },
+    "couplings": [
+      {"a": "htn", "b": "bp", "note": "same construct (diagnosis vs level); treated htn usually stays yes; bp in this file probably diastolic"},
+      {"a": "dm", "b": "bgr", "note": "same construct; guideline target is HbA1c, bgr is a proxy"},
+      {"a": "ane", "b": "hemo", "note": "anaemia defined by Hb <13 (men) / <12 (women) g/dl, KDIGO-AN2026 S19, S30; flipping ane to no requires hemo to rise"}
+    ],
+    "edges": [
+      {
+        "u": "htn", "v": "al", "grade": "1B",
+        "source": "KDIGO-DM2022 Rec 1.2.1 rationale S32; KDIGO-BP2021 Rec 3.2.3 S50",
+        "mechanism": "drug class (ACEi/ARB)",
+        "quote": "both ACEi and ARBs are effective in the reduction of albuminuria and even reversal of moderately increased albuminuria"
+      },
+      {
+        "u": "bp", "v": "al", "grade": "2B (Rec 3.1.1); effect narrative",
+        "source": "KDIGO-BP2021 Rec 3.1.1 rationale S40",
+        "mechanism": "BP lowering (intensive SBP target)",
+        "quote": "Albuminuria during follow-up was lower, instead of higher, in the intensive SBP arm than in the standard SBP treatment arm in SPRINT."
+      },
+      {
+        "u": "dm", "v": "al", "grade": "1C",
+        "source": "KDIGO-DM2022 Rec 2.2.1 evidence text S61",
+        "mechanism": "glycaemic control (HbA1c target)",
+        "quote": "HbA1c <7.0% decreased the incidence of nonfatal myocardial infarction and onset and progression of moderately increased albuminuria"
+      },
+      {
+        "u": "bgr", "v": "al", "grade": "1C",
+        "source": "KDIGO-DM2022 Rec 2.2.1 evidence text S61 (bgr as HbA1c proxy)",
+        "mechanism": "glycaemic control",
+        "quote": "HbA1c <7.0% decreased the incidence of nonfatal myocardial infarction and onset and progression of moderately increased albuminuria"
+      },
+      {
+        "u": "ane", "v": "hemo", "grade": "2D",
+        "source": "KDIGO-AN2026 Rec 2.3 S41 (iron; effect size S42); Rec 3.1.1 S50 (ESA)",
+        "mechanism": "iron, ESA",
+        "quote": "ESAs increase Hb compared with placebo in people with anemia and CKD regardless of dialysis status.",
+        "constraint": "ESA-treated adults: Hb target below 11.5 g/dl (KDIGO-AN2026 Rec 3.3.1, 1D, S24); iron raises Hb by about 0.65-1.0 g/dl on average (S42)"
+      },
+      {
+        "u": "ane", "v": "pcv", "grade": "narrative",
+        "source": "KDIGO-AN2012 Chapter 3 rationale p.300 (superseded guideline)",
+        "mechanism": "ESA",
+        "quote": "The eventually achieved hematocrit values were 31% and 40%, respectively.",
+        "confidence": "low"
+      }
+    ],
+    "adverse_effects": [
+      {"u": "htn", "v": "sc", "direction": "up", "grade": "Practice Point", "source": "KDIGO-CKD2024 PP 3.6.4 S159"},
+      {"u": "htn", "v": "pot", "direction": "up", "grade": "Practice Point", "source": "KDIGO-CKD2024 PP 3.6.3 S159"},
+      {"u": "bp", "v": "sc", "direction": "up", "grade": "narrative", "source": "KDIGO-CKD2024 Ch.2 text near PP 2.1.4 S197"},
+      {"u": "dm", "v": "su", "direction": "up", "grade": "narrative", "source": "KDIGO-DM2022 SGLT2i section S38"}
+    ],
+    "borderline": [
+      {
+        "u": "dm", "v": ["pe", "pot"], "grade": "narrative",
+        "source": "KDIGO-CKD2024 Rec 3.7.3 rationale S218",
+        "mechanism": "SGLT2i drug-class effect, independent of diabetes",
+        "quote": "SGLT2i also favorably reduce BP, uric acid levels, fluid overload, and the risk of serious hyperkalemia.",
+        "excluded_because": "not an effect of controlling diabetes"
+      }
+    ],
+    "notes": {
+      "al_noise": "KDIGO-CKD2024 PP 2.1.5 rationale S197: ACR reductions up to 50% consistent with random fluctuation",
+      "su_handling": "no route edge; direction under treatment undetermined (SGLT2i raise glycosuria); exclude from counterfactual change or leave unconstrained"
+    }
+  }
+}

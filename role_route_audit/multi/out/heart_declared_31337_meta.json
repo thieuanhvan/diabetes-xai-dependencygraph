@@ -1,0 +1,22 @@
+{
+ "dataset": "heart",
+ "config": "declared",
+ "seed": 31337,
+ "auc": 0.8953,
+ "n_train": 207,
+ "n_test": 90,
+ "n_query": 41,
+ "vary": [
+  "cp",
+  "trestbps",
+  "chol",
+  "fbs",
+  "restecg",
+  "thalach",
+  "exang",
+  "oldpeak",
+  "slope",
+  "ca",
+  "thal"
+ ]
+}

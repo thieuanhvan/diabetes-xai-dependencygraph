@@ -9,15 +9,27 @@ This folder has the code, results and coding records for the journal version of 
 | `backends/run_backends.py` | Generates 1,000 DiCE counterfactuals with a given search method (`genetic`, `kdtree`) on the reproduced pipeline | `python run_backends.py genetic` |
 | `backends/raw_cf_*_*.csv` | Raw counterfactuals (changed features and query indices) for each method | `run_backends.py` |
 | `backends/log_*.txt` | Run logs | `run_backends.py` |
-| `backends/analyze_backends.py`, output `backends_results.json` | Audit counts per method (Section 4.5) | `python analyze_backends.py` |
-| `backends/sensitivity.py`, output `sensitivity_results.json` | Four readings of the route graph (Table 4) | `python sensitivity.py` |
+| `backends/analyze_backends.py`, output `backends_results.json` | Audit counts per method (Section IV-D) | `python analyze_backends.py` |
+| `backends/sensitivity.py`, output `sensitivity_results.json` | Four readings of the route graph (Table IV) | `python sensitivity.py` |
 | `carla_null/carla_null.py`, output `carla_null_results.json` | Random-selection baselines (uniform and reliance-weighted) and reliance weights | `python carla_null.py` |
 
 `run_backends.py` and `carla_null.py` need the original pipeline ([diabetes-xai-counterfactual](https://github.com/thieuanhvan/diabetes-xai-counterfactual)) and its data. By default they look for it in a sibling folder `../diabetes-xai-counterfactual`; set `CF_REPO` to point elsewhere. The two analysis scripts need only the files in this folder and `src/`.
 
-The published random-search configuration, the seed sweep and the enforcement experiment (Tables 2, 3 and 5) are produced by the scripts at the root of the repository (`run_*.py`, results in `outputs/`).
+The published random-search configuration, the seed sweep and the enforcement experiment (Tables III and V) are produced by the scripts at the root of the repository (`run_*.py`, results in `outputs/`).
 
-Route-constrained regeneration (Section 4.6) is `run_route_enforce.py` at the root, results in `outputs/route_enforcement.csv`. Its rows labelled `baseline_published` are that script's own unconstrained run, which does not replay the discarded first pass of the published pipeline; they match `outputs/seed_sweep.csv` (used for Table 5) only at seed 42.
+Route-constrained regeneration (Section IV-E) is `run_route_enforce.py` at the root, results in `outputs/route_enforcement.csv`. Its rows labelled `baseline_published` are that script's own unconstrained run, which does not replay the discarded first pass of the published pipeline; they match `outputs/seed_sweep.csv` (used for Table V) only at seed 42. Only aggregate results are saved for these runs, not the raw counterfactuals.
+
+## Section IV-F: two diagnostic datasets
+
+| Folder / file | What it is |
+|---|---|
+| `external_data/uci_heart/`, `external_data/uci_ckd/` | UCI Heart Disease (Cleveland) and UCI Chronic Kidney Disease data, redistributed under CC BY 4.0 (doi:10.24432/C52P4X, doi:10.24432/C5G020) |
+| `external_data/route_edges_heart_ckd_20261203.md`, `.json` | Roles and guideline-sourced edges for both datasets, with grades, sources and quotations |
+| `multi/run_multi.py` | Trains XGBoost and generates counterfactuals with DiCE random, DiCE genetic and a nearest-instance generator: `python run_multi.py <heart\|ckd> <declared\|indicators_locked> <seed> [genetic_timeout_s]` |
+| `multi/analyze_multi.py`, output `multi_results.json` | Audit, random-selection baseline, role sensitivity, patient-clustered bootstrap and the exhaustive existence check over treatable features (Table VI) |
+| `multi/out/` | Raw counterfactuals (one row per change and one per counterfactual) and run metadata |
+
+Table VI uses only the declared runs (seeds 42, 123, 2024, 7, 31337) and the existence check. The `indicators_locked` runs are descriptive; DiCE genetic search was given a 60 s limit per person there, and the timed-out people are listed in the metadata.
 
 ## Study 2: documented cases in published papers
 
@@ -32,8 +44,10 @@ Route-constrained regeneration (Section 4.6) is `run_route_enforce.py` at the ro
 | `study2/coding/disagreements.json`, `adjudication.json` | Disagreements and their adjudication |
 | `study2/coding/final_codes.csv`, `amendment1_final.json` | Final codes |
 | `study2/coding/prompts_llm_agents.md` | Prompts given to the coders |
+| `study2/coding/amendment1_adjudication_log_20261203.json`, `amendment1_final_adjudicated_20261203.json` | Logged reconciliation of the amendment codes with the first-round adjudication (one recode, S10) |
+| `study2/kappa_outcome23.py` | Agreement on the first-round outcome variable (23 papers) |
 | `study2/agreement.py`, `summarize.py` | Agreement statistics and summary counts |
-| `study2/online_resources/` | Online Resources 2 (the 11 cases, with verbatim evidence) and 3 (papers not counted) |
+| `study2/online_resources/` | Online Resources 2 (the 10 cases, with verbatim evidence) and 3 (papers not counted) |
 
 `summarize.py` reads a manifest with DOIs and titles that is not released; the released `records.json` keeps only record numbers.
 

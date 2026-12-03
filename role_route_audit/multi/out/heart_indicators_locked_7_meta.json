@@ -1,0 +1,43 @@
+{
+ "dataset": "heart",
+ "config": "indicators_locked",
+ "seed": 7,
+ "auc": 0.8363,
+ "n_train": 207,
+ "n_test": 90,
+ "n_query": 38,
+ "vary": [
+  "trestbps",
+  "chol",
+  "fbs"
+ ],
+ "genetic_timeout_s": 60,
+ "genetic_timeouts": [
+  0,
+  3,
+  5,
+  8,
+  9,
+  10,
+  11,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  21,
+  23,
+  24,
+  26,
+  27,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  36,
+  37
+ ]
+}

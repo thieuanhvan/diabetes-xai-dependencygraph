@@ -1,0 +1,32 @@
+{
+ "note": {
+  "reconciliation_note": "The amendment specified that final 5a-5c values follow coder C where it agrees with the first-round adjudicated codes, otherwise a logged adjudication. That reconciliation was not carried out when the codes were first used; final values were coder C's output. This log, written 2026-12-03, records the adjudications made afterwards. Only S10 changed.",
+  "first_round_outcome_targeting_yes_of_23": 16
+ },
+ "log": [
+  {
+   "id": "S10",
+   "variable": "ot_indicator",
+   "coderC": "yes",
+   "final": "no",
+   "date": "2026-12-03",
+   "reason": "Amendment role clarification: neonatal bilirubin is treatable (phototherapy) when the paper names a treatment; the paper names phototherapy ('Prepare the infant for phototherapy treatment'). Coder C applied the indicator role against the amendment's own rule. Raised by a blind methods review."
+  },
+  {
+   "id": "S50",
+   "variable": "ot_indicator",
+   "coderC": "yes",
+   "final": "yes",
+   "date": "2026-12-03",
+   "reason": "The paper names possible interventions in the text, but none is a feature changed in the counterfactual; the amendment counts only co-changed features as routes. Kept."
+  },
+  {
+   "id": "S43",
+   "variable": "ot_indicator",
+   "coderC": "no",
+   "final": "no",
+   "date": "2026-12-03",
+   "reason": "First round coded the combined variable yes; coder C coded preoperative laboratory values as treatable (preoperative optimisation) and found no indicator targeting. Kept as no; listed as the most disputable paper not counted."
+  }
+ ]
+}

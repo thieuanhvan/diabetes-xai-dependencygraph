@@ -1,0 +1,49 @@
+{
+ "heart": {
+  "roles": {
+   "age": "immutable",
+   "sex": "immutable",
+   "trestbps": "treatable",
+   "chol": "treatable",
+   "fbs": "treatable",
+   "cp": "indicator",
+   "restecg": "indicator",
+   "thalach": "indicator",
+   "exang": "indicator",
+   "oldpeak": "indicator",
+   "slope": "indicator",
+   "ca": "indicator",
+   "thal": "indicator"
+  },
+  "edges": []
+ },
+ "ckd": {
+  "roles": {
+   "age": "immutable",
+   "cad": "immutable",
+   "bp": "treatable",
+   "htn": "treatable",
+   "dm": "treatable",
+   "bgr": "treatable",
+   "ane": "treatable",
+   "sg": "indicator",
+   "al": "indicator",
+   "su": "indicator",
+   "rbc": "indicator",
+   "pc": "indicator",
+   "pcc": "indicator",
+   "ba": "indicator",
+   "bu": "indicator",
+   "sc": "indicator",
+   "sod": "indicator",
+   "pot": "indicator",
+   "hemo": "indicator",
+   "pcv": "indicator",
+   "wbcc": "indicator",
+   "rbcc": "indicator",
+   "appet": "indicator",
+   "pe": "indicator"
+  },
+  "edges": []
+ }
+}
